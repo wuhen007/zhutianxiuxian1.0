@@ -57,6 +57,7 @@ import {
   getCooldownRemaining,
   getEternalMapGestationStatus,
   getChaosItemRarity,
+  createInnateTreasure,
   getChaosItemRestriction,
   getInnateTreasureProjectionName,
   getKongtongModifiers,
@@ -286,7 +287,22 @@ export class InnateTreasureAuthorities extends plugin {
     if (!await existplayer(qq)) return false;
     const requestedName = String(e.msg).replace(/^#执掌先天至宝\s+/, '').trim();
     const najie = await Read_najie(qq);
-    const item = najie.装备?.find(entry => entry.name === requestedName);
+    let item = najie.装备?.find(entry => entry.name === requestedName);
+
+    // 归属在、本体丢失的兜底：老版本某些流程只写了认主记录没落下本体，
+    // 玩家就会永远卡在「纳戒中没有」。这里按归属自愈一次，不需要管理员介入。
+    // 前提是归属确属本人，且全服存档里确实没有任何一份本体，避免复制出第二件。
+    if (!item && isInnateTreasureName(requestedName)) {
+      const ownerId = readInnateTreasureState().owners?.[requestedName]?.ownerId;
+      if (String(ownerId || '') === String(qq) && !worldStorageHasItem(requestedName)) {
+        item = createInnateTreasure(requestedName, qq);
+        najie.装备 ||= [];
+        najie.装备.push(item);
+        await Write_najie(qq, najie);
+        await e.reply(`【先天至宝】本体与你的道则牵连未断，自虚空中回落入纳戒。`);
+      }
+    }
+
     if (!item) return e.reply(`你的纳戒中没有【${requestedName}】。`);
     const projectionName = getInnateTreasureProjectionName(item);
     const treasureName = projectionName || (isInnateTreasureName(item.name) ? item.name : '');

@@ -2234,8 +2234,23 @@ if (func == "打开") {
     // 记忆条目暂停使用，旧纳戒物品保留，通用使用命令同样拦截。
     if (['奇怪的数据', '记忆之诗篇', '六相冰封'].includes(thing_name)) return e.reply('该记忆命途物品已暂停使用。');
     let thing_exist = await foundthing(thing_name);
+    // 与上游一致：模板查不到不代表纳戒里没有（赋名装备、动态帝兵都没有模板）。
+    // 以纳戒实际条目为准，只有到处都找不到时才提示名称错误。
+    if (!thing_exist && najie && typeof najie == 'object') {
+      const sections = ['装备', '道具', '丹药', '功法', '草药', '材料', '食材', '宝石', '仙宠', '仙宠口粮', '盒子'];
+      for (const key of sections) {
+        const list = najie[key];
+        if (!Array.isArray(list)) continue;
+        const hit = list.find(item => item && item.name == thing_name);
+        if (hit) { thing_exist = hit; break; }
+      }
+    }
     // 名称查不到就直接说清楚，别再往下走：thing_exist.class 会是 undefined，
     // 玩家看到的就是「你没有【XXX】这样的【undefined】」。
+    // 以下报错段是本地新增（上游没有）：上游在 foundthing 查不到时继续用
+    // exist_najie_thing 按名字遍历纳戒，所以动态物品照样能装备。
+    // 这里只为「名称真写错」给出更清楚的提示，必须配合上面的纳戒兜底，
+    // 否则会把赋名装备、动态帝兵一起挡掉。同步上游时不要直接覆盖。
     if (!thing_exist) {
       // 纪元积累是数值资源，不是纳戒物品：格式写歪时会掉到这里，直接给正确写法
       if (/纪元积累/.test(thing_name)) {

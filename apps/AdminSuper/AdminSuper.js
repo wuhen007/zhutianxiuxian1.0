@@ -542,12 +542,33 @@ ${xiuxianConfig.Era.notifyGroups.length > 0 ? xiuxianConfig.Era.notifyGroups.joi
  * 自动推送只在群里提示、不自动入名单，所以群主要确认就得靠这条。
  * 权限和关闭一样：群主 / 群管理员 / 云崽主人。
  */
+/**
+ * 取当前发言人在本群的身份。
+ *
+ * 官方通道的事件不带成员身份，协议号侧的成员缓存也可能还没同步，
+ * 两边都会出现 e.member.is_admin / e.sender.role 为空的情况。
+ * 这里按「事件自带 → 缓存 → 现查接口」的顺序兜底，避免群主被误拒。
+ */
+async resolveSenderRole(e) {
+    const role = String(e.sender?.role || e.member?.info?.role || '').toLowerCase();
+    if (role === 'owner' || role === 'admin') return role;
+    if (e.member?.is_owner) return 'owner';
+    if (e.member?.is_admin) return 'admin';
+    try {
+        const info = await e.member?.getInfo?.();
+        const fresh = String(info?.role || '').toLowerCase();
+        if (fresh === 'owner' || fresh === 'admin') return fresh;
+    } catch { }
+    return '';
+}
+
 async enableGroupPush(e) {
     if (!e.isGroup) {
         e.reply('这个指令只能在群里用');
         return true;
     }
-    const allowed = Boolean(e.isMaster || e.member?.is_owner || e.member?.is_admin || e.sender?.role === 'owner' || e.sender?.role === 'admin');
+    const role = await this.resolveSenderRole(e);
+    const allowed = Boolean(e.isMaster || role);
     if (!allowed) {
         e.reply('只有本群群主或管理员可以开启本群推送');
         return true;
@@ -598,7 +619,8 @@ async disableGroupPush(e) {
         e.reply('这个指令只能在群里用');
         return true;
     }
-    const allowed = Boolean(e.isMaster || e.member?.is_owner || e.member?.is_admin || e.sender?.role === 'owner' || e.sender?.role === 'admin');
+    const role = await this.resolveSenderRole(e);
+    const allowed = Boolean(e.isMaster || role);
     if (!allowed) {
         e.reply('只有本群群主或管理员可以关闭本群推送');
         return true;

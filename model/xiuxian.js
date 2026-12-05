@@ -4192,9 +4192,15 @@ export async function get_najie_img(e) {
   const lingshi2 = Math.trunc(najie.灵石上限);
   let strand_hp = Strand(player.当前血量, player.血量上限);
   let strand_lingshi = Strand(najie.灵石, najie.灵石上限);
+  // 卡片上只展示，改成带单位的可读写法；数值本身不动，血条仍用原始数字算宽度
+  const playerView = {
+    ...player,
+    当前血量: bigNumberTransform(player.当前血量),
+    血量上限: bigNumberTransform(player.血量上限),
+  };
   let player_data = {
     user_id: usr_qq,
-    player: player,
+    player: playerView,
     najie: najie,
     mdz: player.魔道值,
     nickname: player.名号,

@@ -12,6 +12,7 @@ import {
   Go, Read_equipment, Write_equipment, player_efficiency, invalidateBattleEquipmentCache,
 } from '../../model/xiuxian.js';
 import { damagePlanes, PLANE_DESTRUCTION_SOURCES } from '../../model/planeDestruction.js';
+import { pushGroup } from '../../model/officialReply.js';
 import {
   SELF_DAO_COSTS,
   SELF_DAO_DIVINE_EMBRYO_ATTEMPT,
@@ -356,7 +357,13 @@ export class SelfDaoDeduction extends plugin {
       `受损位面：${damage.damaged.join('、')}`,
       '诸天万古最大的恐怖已经睁眼。',
     ].join('\n');
-    await Promise.allSettled(groups.map(groupId => Bot.pickGroup(groupId).sendMsg(message)));
+    // 官方号优先，未配置映射或额度用尽时自动回落协议号
+    const results = await Promise.allSettled(groups.map(groupId => pushGroup(groupId, message)));
+    for (const [idx, r] of results.entries()) {
+      const res = r.status === 'fulfilled' ? r.value : { ok: false, reason: r.reason?.message };
+      if (!res?.ok) console.warn(`[尸骸呼吸] 群 ${groups[idx]} 推送失败：${res?.reason || 'unknown'}`);
+      else if (res.via === 'protocol') console.warn(`[尸骸呼吸] 群 ${groups[idx]} 官方未命中，已用协议号发送`);
+    }
   }
 
   async recoverCorpseEmperorChallengers() {

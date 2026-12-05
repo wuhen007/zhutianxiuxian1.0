@@ -1718,6 +1718,8 @@ if (index === 4) { // 当前是绝灵时代
           }
         }
 
+        if (msgLines.length === 0) return;
+
         msgLines.push('「机缘所致，大道可期」');
 
         await this.broadcastMessage(msgLines.join('\n'));
