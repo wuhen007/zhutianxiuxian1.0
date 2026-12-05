@@ -3061,6 +3061,7 @@ export async function get_wmtj_img(e) {
             攻击: bigNumberTransform(tianjiao.攻击),
             防御: bigNumberTransform(tianjiao.防御),
             血量: bigNumberTransform(tianjiao.血量),
+            当前血量: bigNumberTransform(tianjiao.当前血量),
             血量上限: bigNumberTransform(tianjiao.血量上限)
         };
     });
@@ -4178,6 +4179,17 @@ export async function get_najie_category_img(e, category) {
  * 返回该玩家的纳戒图片
  * @return image
  */
+// 卡片展示用：把超长血量换成带单位的写法（1.89e25 → 18.9秭）。
+// 只用于渲染副本，玩家存档里的数值保持原样。
+function toDisplayHpPlayer(player) {
+  if (!player || typeof player !== 'object') return player;
+  return {
+    ...player,
+    当前血量: bigNumberTransform(player.当前血量),
+    血量上限: bigNumberTransform(player.血量上限),
+  };
+}
+
 export async function get_najie_img(e) {
   let usr_qq = e.user_id.toString().replace('qg_','');
     usr_qq = await channel(usr_qq);
@@ -4193,11 +4205,7 @@ export async function get_najie_img(e) {
   let strand_hp = Strand(player.当前血量, player.血量上限);
   let strand_lingshi = Strand(najie.灵石, najie.灵石上限);
   // 卡片上只展示，改成带单位的可读写法；数值本身不动，血条仍用原始数字算宽度
-  const playerView = {
-    ...player,
-    当前血量: bigNumberTransform(player.当前血量),
-    血量上限: bigNumberTransform(player.血量上限),
-  };
+  const playerView = toDisplayHpPlayer(player);
   let player_data = {
     user_id: usr_qq,
     player: playerView,
@@ -4291,7 +4299,7 @@ export async function get_najie_chouchou_img(e) {
 
   let player_data = {
     user_id: usr_qq,
-    player: player,
+    player: toDisplayHpPlayer(player),
     najie: najie,
     mdz: player.魔道值,
     nickname: player.名号,
@@ -6005,8 +6013,17 @@ export async function ForwardMsg(e, data) {
 //  } else {
 //    await e.reply(await Bot.makeForwardMsg(msgList));
 //  }
-let img = await get_fight_img(e,data)
-return await e.reply(img)
+  // 整场战斗渲染成一张图会太长：查看器按原尺寸解码有上限，超出部分显示为白屏。
+  // 改为按固定条数分页出图，和世界 Boss / 域外入侵的做法一致。
+  const list = (Array.isArray(data) ? data : [data]).map(item => String(item ?? '')).filter(Boolean)
+  if (!list.length) return
+  const PAGE = 20
+  console.log(`[战报] 共 ${list.length} 条，分 ${Math.ceil(list.length / PAGE)} 张发送`)
+  for (let start = 0; start < list.length; start += PAGE) {
+    const img = await get_fight_img(e, list.slice(start, start + PAGE))
+    if (img) await e.reply(img)
+    if (start + PAGE < list.length) await sleep(300)
+  }
 }
 
 

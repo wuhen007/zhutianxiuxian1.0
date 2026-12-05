@@ -321,7 +321,7 @@
             </div>
             <div class="item_int">等级：[{{item.等级}}/{{item.等级上限}}]</div>
             {{if item.type=="战斗"}}
-            <div class="item_int">三维加成:【{{item.atk}}】</div>
+            <div class="item_int">三维加成:【{{item.atk?.toLocaleString()}}】</div>
             {{else}}
             <div class="item_int">
               {{item.type}}加成:{{(item.加成*100).toFixed(1)}}%

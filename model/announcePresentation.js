@@ -6,10 +6,16 @@ const GROUP_DESCRIPTIONS = {
   修复: '把会影响结算、成长和日常操作的问题集中收口。',
 };
 
-export const ANNOUNCE_PAGE_SIZE = 2;
+export const ANNOUNCE_PAGE_SIZE = 4;
 
 export function loadAnnouncement(source = new URL('../data/announce.json', import.meta.url)) {
-  return JSON.parse(fs.readFileSync(source, 'utf8'));
+  // 本服自有公告优先：存在 announce.local.json 时覆盖上游内容。
+  // 上游每次更新都会重写 announce.json，本地公告单独放一个文件才不会被打回。
+  const localSource = new URL('../data/announce.local.json', import.meta.url)
+  const useLocal = String(source) === String(new URL('../data/announce.json', import.meta.url)) ||
+    /[\\/]announce\.json$/.test(String(source))
+  const target = useLocal && fs.existsSync(localSource) ? localSource : source
+  return JSON.parse(fs.readFileSync(target, 'utf8'));
 }
 
 // 群内逐页展示本期模块；完整旧内容保留在同源公告网页中。

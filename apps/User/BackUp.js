@@ -17,7 +17,6 @@ const PLUGIN_ROOT = path.resolve(__PATH.data_path, '..', '..');
 const YUNZAI_ROOT = path.resolve(PLUGIN_ROOT, '..', '..');
 const ROOT_DATA_PATH = path.join(PLUGIN_ROOT, 'data');
 const XIUXIAN_CONFIG_PATH = path.join(PLUGIN_ROOT, 'config', 'xiuxian');
-const ANNOUNCE_GROUPS_PATH = path.join(YUNZAI_ROOT, 'config', 'announceGroups.json');
 export const REDIS_KEY_PATTERNS = Object.freeze([
   'xiuxian:*',
   'Xiuxian:*',
@@ -201,9 +200,6 @@ export class BackUp extends plugin {
           force: true,
         });
       }
-      if (fs.existsSync(ANNOUNCE_GROUPS_PATH)) {
-        fs.copyFileSync(ANNOUNCE_GROUPS_PATH, path.join(runtimeConfigSnapshot, 'announceGroups.json'));
-      }
 
       // 显式备份小世界列表（xiaoshijie.js 运行时写入 resources/data/item/小世界列表.json），
       // 独立落一份在备份根目录，兼容旧格式备份点与 data 快照双保险
@@ -343,13 +339,6 @@ export class BackUp extends plugin {
             recursive: true,
             force: true,
           });
-        }
-
-        const announceGroupsSnapshot = path.join(runtimeConfigSnapshot, 'announceGroups.json');
-        await fs.promises.rm(ANNOUNCE_GROUPS_PATH, { force: true });
-        if (fs.existsSync(announceGroupsSnapshot)) {
-          fs.mkdirSync(path.dirname(ANNOUNCE_GROUPS_PATH), { recursive: true });
-          fs.copyFileSync(announceGroupsSnapshot, ANNOUNCE_GROUPS_PATH);
         }
       }
 

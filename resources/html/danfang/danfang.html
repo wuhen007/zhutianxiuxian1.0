@@ -285,7 +285,7 @@
                 
                 <div class="effect-info">
                     {{item.type}}效果: 
-                    {{if item.type=="血量"}}{{item.HP}}
+                    {{if item.type=="血量"}}{{item.HP?.toLocaleString()}}
                     {{else if item.type=="修为"}}{{item.exp2}}
                     {{else if item.type=="血气"}}{{item.exp2}}
                     {{else}}特殊效果{{/if}}

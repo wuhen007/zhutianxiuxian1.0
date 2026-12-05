@@ -36,11 +36,11 @@
               <div class="info" style="width: 600px">
                 契合元素：【{{item.desc[4]}}】
               </div>
-              <div class="info" style="width: 600px">锋利度：{{item.atk}}</div>
+              <div class="info" style="width: 600px">锋利度：{{item.atk?.toLocaleString()}}</div>
               <div class="info" style="width: 600px">
-                刃体强度：{{item.def}}
+                刃体强度：{{item.def?.toLocaleString()}}
               </div>
-              <div class="info" style="width: 600px">血晶核：{{item.HP}}</div>
+              <div class="info" style="width: 600px">血晶核：{{item.HP?.toLocaleString()}}</div>
               <div class="info" style="width: 600px">
                 元素爆发率：{{item.bao*100}}%
               </div>
@@ -57,7 +57,7 @@
               <div class="info">
                 {{item.type}}：{{if item.type=='修为'}}{{item.exp}}{{else if
                 item.type=='血气'}}{{item.xueqi}}{{else if
-                item.type=='血量'}}{{item.HP}}{{/if}}
+                item.type=='血量'}}{{item.HP?.toLocaleString()}}{{/if}}
               </div>
               {{else if item.class=="功法"}}
               <div class="info">修炼加成：{{item.修炼加成*100}}%</div>
@@ -81,13 +81,13 @@
 			{{if item.class=="装备"}}<div class="user_font">部位：{{item.type}}</div>{{/if}}
 			<div class="user_font">
 				{{if item.atk>0}}
-					攻[{{item.atk}}]
+					攻[{{item.atk?.toLocaleString()}}]
 				{{/if}}
 				{{if item.def>0}}
-					防[{{item.def}}]
+					防[{{item.def?.toLocaleString()}}]
 				{{/if}}
 				{{if item.HP>0}}
-					血[{{item.HP}}]
+					血[{{item.HP?.toLocaleString()}}]
 				{{/if}}
 				{{if item.bao>0}}
 					暴[{{item.bao*100}}%]

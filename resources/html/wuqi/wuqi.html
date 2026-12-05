@@ -36,13 +36,13 @@
             </div>
             {{set equipmentGenesis = item.天阙创世 === true && item.百分比上限豁免 === '天阙创世'}}{{set equipmentCap = equipmentGenesis ? 500 : 499}}{{if !equipmentGenesis && (item.atk>499 || item.def>499 || item.HP>499)}}
             <div class="item_int" style="padding-left: 38px">
-              攻击：{{item.atk}}{{if item.归一属性 && item.归一属性.百分比 && item.归一属性.百分比.atk}}（+{{set equipmentPercent = item.归一属性.百分比.atk}}{{((equipmentPercent > equipmentCap ? equipmentCap : equipmentPercent)*100).toFixed(0)}}%）{{/if}}
+              攻击：{{item.atk?.toLocaleString()}}{{if item.归一属性 && item.归一属性.百分比 && item.归一属性.百分比.atk}}（+{{set equipmentPercent = item.归一属性.百分比.atk}}{{((equipmentPercent > equipmentCap ? equipmentCap : equipmentPercent)*100).toFixed(0)}}%）{{/if}}
             </div>
             <div class="item_int" style="padding-left: 38px">
-              防御：{{item.def}}{{if item.归一属性 && item.归一属性.百分比 && item.归一属性.百分比.def}}（+{{set equipmentPercent = item.归一属性.百分比.def}}{{((equipmentPercent > equipmentCap ? equipmentCap : equipmentPercent)*100).toFixed(0)}}%）{{/if}}
+              防御：{{item.def?.toLocaleString()}}{{if item.归一属性 && item.归一属性.百分比 && item.归一属性.百分比.def}}（+{{set equipmentPercent = item.归一属性.百分比.def}}{{((equipmentPercent > equipmentCap ? equipmentCap : equipmentPercent)*100).toFixed(0)}}%）{{/if}}
             </div>
             <div class="item_int" style="padding-left: 38px">
-              血量：{{item.HP}}{{if item.归一属性 && item.归一属性.百分比 && item.归一属性.百分比.HP}}（+{{set equipmentPercent = item.归一属性.百分比.HP}}{{((equipmentPercent > equipmentCap ? equipmentCap : equipmentPercent)*100).toFixed(0)}}%）{{/if}}
+              血量：{{item.HP?.toLocaleString()}}{{if item.归一属性 && item.归一属性.百分比 && item.归一属性.百分比.HP}}（+{{set equipmentPercent = item.归一属性.百分比.HP}}{{((equipmentPercent > equipmentCap ? equipmentCap : equipmentPercent)*100).toFixed(0)}}%）{{/if}}
             </div>
             {{else}}
             <div class="item_int" style="padding-left: 38px">
@@ -90,13 +90,13 @@
             
             {{set equipmentGenesis = item.天阙创世 === true && item.百分比上限豁免 === '天阙创世'}}{{set equipmentCap = equipmentGenesis ? 500 : 499}}{{if !equipmentGenesis && (item.atk>499 || item.def>499 || item.HP>499)}}
             <div class="item_int" style="padding-left: 38px">
-              攻击：{{item.atk}}{{if item.归一属性 && item.归一属性.百分比 && item.归一属性.百分比.atk}}（+{{set equipmentPercent = item.归一属性.百分比.atk}}{{((equipmentPercent > equipmentCap ? equipmentCap : equipmentPercent)*100).toFixed(0)}}%）{{/if}}
+              攻击：{{item.atk?.toLocaleString()}}{{if item.归一属性 && item.归一属性.百分比 && item.归一属性.百分比.atk}}（+{{set equipmentPercent = item.归一属性.百分比.atk}}{{((equipmentPercent > equipmentCap ? equipmentCap : equipmentPercent)*100).toFixed(0)}}%）{{/if}}
             </div>
             <div class="item_int" style="padding-left: 38px">
-              防御：{{item.def}}{{if item.归一属性 && item.归一属性.百分比 && item.归一属性.百分比.def}}（+{{set equipmentPercent = item.归一属性.百分比.def}}{{((equipmentPercent > equipmentCap ? equipmentCap : equipmentPercent)*100).toFixed(0)}}%）{{/if}}
+              防御：{{item.def?.toLocaleString()}}{{if item.归一属性 && item.归一属性.百分比 && item.归一属性.百分比.def}}（+{{set equipmentPercent = item.归一属性.百分比.def}}{{((equipmentPercent > equipmentCap ? equipmentCap : equipmentPercent)*100).toFixed(0)}}%）{{/if}}
             </div>
             <div class="item_int" style="padding-left: 38px">
-              血量：{{item.HP}}{{if item.归一属性 && item.归一属性.百分比 && item.归一属性.百分比.HP}}（+{{set equipmentPercent = item.归一属性.百分比.HP}}{{((equipmentPercent > equipmentCap ? equipmentCap : equipmentPercent)*100).toFixed(0)}}%）{{/if}}
+              血量：{{item.HP?.toLocaleString()}}{{if item.归一属性 && item.归一属性.百分比 && item.归一属性.百分比.HP}}（+{{set equipmentPercent = item.归一属性.百分比.HP}}{{((equipmentPercent > equipmentCap ? equipmentCap : equipmentPercent)*100).toFixed(0)}}%）{{/if}}
             </div>
             {{else}}
             <div class="item_int" style="padding-left: 38px">

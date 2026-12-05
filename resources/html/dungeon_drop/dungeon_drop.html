@@ -172,7 +172,7 @@
                     {{if item.class == "丹药"}}
                         {{if item.yuanshen > 0}}<div class="item_int">增加元神值：<span class="highlight">{{item.yuanshen}}</span></div>{{/if}}
                         {{if item.shouyuan > 0}}<div class="item_int">增加寿元：<span class="highlight">{{item.shouyuan}}</span></div>{{/if}}
-                        {{if item.HP > 0}}<div class="item_int">恢复生命：<span class="highlight">{{item.HP}}</span></div>{{/if}}
+                        {{if item.HP > 0}}<div class="item_int">恢复生命：<span class="highlight">{{item.HP?.toLocaleString()}}</span></div>{{/if}}
                         {{if item.HPp > 0}}<div class="item_int">恢复百分比：<span class="highlight">{{item.HPp*100}}%</span></div>{{/if}}
                         {{if item.exp > 0 && item.xueqi > 0}}<div class="item_int">效果：修为+<span class="highlight">{{item.exp}}</span>，气血+<span class="highlight">{{item.xueqi}}</span></div>{{/if}}
                           <!-- 只有修为时 -->
@@ -190,9 +190,9 @@
                     {{/if}}
                     
                     {{if item.class == "装备"}}
-                        {{if item.atk > 0}}<div class="item_int">攻击：<span class="highlight">{{item.atk}}</span></div>{{/if}}
-                        {{if item.def > 0}}<div class="item_int">防御：<span class="highlight">{{item.def}}</span></div>{{/if}}
-                        {{if item.HP > 0}}<div class="item_int">血量：<span class="highlight">{{item.HP}}</span></div>{{/if}}
+                        {{if item.atk > 0}}<div class="item_int">攻击：<span class="highlight">{{item.atk?.toLocaleString()}}</span></div>{{/if}}
+                        {{if item.def > 0}}<div class="item_int">防御：<span class="highlight">{{item.def?.toLocaleString()}}</span></div>{{/if}}
+                        {{if item.HP > 0}}<div class="item_int">血量：<span class="highlight">{{item.HP?.toLocaleString()}}</span></div>{{/if}}
                         {{if item.bao > 0}}<div class="item_int">暴击：<span class="highlight">{{item.bao}}</span></div>{{/if}}
                         {{if item.全属性 > 0}}<div class="item_int">全属性：<span class="highlight">+{{item.全属性}}</span></div>{{/if}}
                     {{/if}}
@@ -229,7 +229,7 @@
                     {{if item.class == "丹药"}}
                      {{if item.yuanshen > 0}}<div class="item_int">增加元神值：<span class="highlight">{{item.yuanshen}}</span></div>{{/if}}
                         {{if item.shouyuan > 0}}<div class="item_int">增加寿元：<span class="highlight">{{item.shouyuan}}</span></div>{{/if}}
-                        {{if item.HP > 0}}<div class="item_int">恢复生命：<span class="highlight">{{item.HP}}</span></div>{{/if}}
+                        {{if item.HP > 0}}<div class="item_int">恢复生命：<span class="highlight">{{item.HP?.toLocaleString()}}</span></div>{{/if}}
                         {{if item.HPp > 0}}<div class="item_int">恢复百分比：<span class="highlight">{{item.HPp*100}}%</span></div>{{/if}}
                         {{if item.exp > 0 && item.xueqi > 0}}<div class="item_int">效果：修为+<span class="highlight">{{item.exp}}</span>，气血+<span class="highlight">{{item.xueqi}}</span></div>{{/if}}
                           <!-- 只有修为时 -->
@@ -247,9 +247,9 @@
                     {{/if}}
                     
                     {{if item.class == "装备"}}
-                        {{if item.atk > 0}}<div class="item_int">攻击：<span class="highlight">{{item.atk}}</span></div>{{/if}}
-                        {{if item.def > 0}}<div class="item_int">防御：<span class="highlight">{{item.def}}</span></div>{{/if}}
-                        {{if item.HP > 0}}<div class="item_int">血量：<span class="highlight">{{item.HP}}</span></div>{{/if}}
+                        {{if item.atk > 0}}<div class="item_int">攻击：<span class="highlight">{{item.atk?.toLocaleString()}}</span></div>{{/if}}
+                        {{if item.def > 0}}<div class="item_int">防御：<span class="highlight">{{item.def?.toLocaleString()}}</span></div>{{/if}}
+                        {{if item.HP > 0}}<div class="item_int">血量：<span class="highlight">{{item.HP?.toLocaleString()}}</span></div>{{/if}}
                         {{if item.bao > 0}}<div class="item_int">暴击：<span class="highlight">{{item.bao}}</span></div>{{/if}}
                         {{if item.全属性 > 0}}<div class="item_int">全属性：<span class="highlight">+{{item.全属性}}</span></div>{{/if}}
                     {{/if}}
@@ -286,7 +286,7 @@
                     {{if item.class == "丹药"}}
                      {{if item.yuanshen > 0}}<div class="item_int">增加元神值：<span class="highlight">{{item.yuanshen}}</span></div>{{/if}}
                         {{if item.shouyuan > 0}}<div class="item_int">增加寿元：<span class="highlight">{{item.shouyuan}}</span></div>{{/if}}
-                        {{if item.HP > 0}}<div class="item_int">恢复生命：<span class="highlight">{{item.HP}}</span></div>{{/if}}
+                        {{if item.HP > 0}}<div class="item_int">恢复生命：<span class="highlight">{{item.HP?.toLocaleString()}}</span></div>{{/if}}
                         {{if item.HPp > 0}}<div class="item_int">恢复百分比：<span class="highlight">{{item.HPp*100}}%</span></div>{{/if}}
                          {{if item.exp > 0 && item.xueqi > 0}}<div class="item_int">效果：修为+<span class="highlight">{{item.exp}}</span>，气血+<span class="highlight">{{item.xueqi}}</span></div>{{/if}}
                          <!-- 只有修为时 -->
@@ -304,9 +304,9 @@
                     {{/if}}
                     
                     {{if item.class == "装备"}}
-                        {{if item.atk > 0}}<div class="item_int">攻击：<span class="highlight">{{item.atk}}</span></div>{{/if}}
-                        {{if item.def > 0}}<div class="item_int">防御：<span class="highlight">{{item.def}}</span></div>{{/if}}
-                        {{if item.HP > 0}}<div class="item_int">血量：<span class="highlight">{{item.HP}}</span></div>{{/if}}
+                        {{if item.atk > 0}}<div class="item_int">攻击：<span class="highlight">{{item.atk?.toLocaleString()}}</span></div>{{/if}}
+                        {{if item.def > 0}}<div class="item_int">防御：<span class="highlight">{{item.def?.toLocaleString()}}</span></div>{{/if}}
+                        {{if item.HP > 0}}<div class="item_int">血量：<span class="highlight">{{item.HP?.toLocaleString()}}</span></div>{{/if}}
                         {{if item.bao > 0}}<div class="item_int">暴击：<span class="highlight">{{item.bao}}</span></div>{{/if}}
                         {{if item.全属性 > 0}}<div class="item_int">全属性：<span class="highlight">+{{item.全属性}}</span></div>{{/if}}
                     {{/if}}
@@ -341,7 +341,7 @@
                     <div class="item_int">分类：{{item.type}}</div>
                     
                     {{if item.class == "丹药"}}
-                        {{if item.HP > 0}}<div class="item_int">恢复生命：<span class="highlight">{{item.HP}}</span></div>{{/if}}
+                        {{if item.HP > 0}}<div class="item_int">恢复生命：<span class="highlight">{{item.HP?.toLocaleString()}}</span></div>{{/if}}
                         {{if item.HPp > 0}}<div class="item_int">恢复百分比：<span class="highlight">{{item.HPp*100}}%</span></div>{{/if}}
                         {{if item.exp > 0 && item.xueqi > 0}}<div class="item_int">效果：修为+<span class="highlight">{{item.exp}}</span>，气血+<span class="highlight">{{item.xueqi}}</span></div>{{/if}}
                           <!-- 只有修为时 -->
@@ -359,9 +359,9 @@
                     {{/if}}
                     
                     {{if item.class == "装备"}}
-                        {{if item.atk > 0}}<div class="item_int">攻击：<span class="highlight">{{item.atk}}</span></div>{{/if}}
-                        {{if item.def > 0}}<div class="item_int">防御：<span class="highlight">{{item.def}}</span></div>{{/if}}
-                        {{if item.HP > 0}}<div class="item_int">血量：<span class="highlight">{{item.HP}}</span></div>{{/if}}
+                        {{if item.atk > 0}}<div class="item_int">攻击：<span class="highlight">{{item.atk?.toLocaleString()}}</span></div>{{/if}}
+                        {{if item.def > 0}}<div class="item_int">防御：<span class="highlight">{{item.def?.toLocaleString()}}</span></div>{{/if}}
+                        {{if item.HP > 0}}<div class="item_int">血量：<span class="highlight">{{item.HP?.toLocaleString()}}</span></div>{{/if}}
                         {{if item.bao > 0}}<div class="item_int">暴击：<span class="highlight">{{item.bao}}</span></div>{{/if}}
                         {{if item.全属性 > 0}}<div class="item_int">全属性：<span class="highlight">+{{item.全属性}}</span></div>{{/if}}
                     {{/if}}

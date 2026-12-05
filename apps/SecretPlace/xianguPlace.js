@@ -2676,7 +2676,8 @@ export class xianguPlace extends plugin {
     }
     
     // 进入成功就给方向按钮：原来这串长文本会被 textToImage 转成图片，且没有任何按钮。
-    const text = message.join('\n');
+    // message 在上面定义时已经拼成字符串，这里不能再 join
+    const text = String(message);
     await replyOfficialMessage(e, { markdown: text, text, buttons: XIANGU_MOVE_BUTTONS });
     return true;
 

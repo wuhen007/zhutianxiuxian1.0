@@ -39,16 +39,16 @@
               </div>
               {{if item.class=="装备"}}
               <div class="info" >品阶：{{item.品阶}}</div>
-              <div class="info" >攻：{{item.atk}}</div>
-              <div class="info" >防：{{item.def}}</div>
-              <div class="info" >血：{{item.HP}}</div>
+              <div class="info" >攻：{{item.atk?.toLocaleString()}}</div>
+              <div class="info" >防：{{item.def?.toLocaleString()}}</div>
+              <div class="info" >血：{{item.HP?.toLocaleString()}}</div>
               <div class="info" >暴：{{item.bao*100}}%</div>
               <div class="info" >全属性：{{item.全属性}}倍</div>
                <div class="info" >描述：{{item.desc}}</div>
               {{else if item.class=="丹药"}}
               <div class="info">
                 效果：
-                {{if item.HP>0}}+{{item.HP}}血{{/if}}
+                {{if item.HP>0}}+{{item.HP?.toLocaleString()}}血{{/if}}
                 {{if item.exp>0}}{{item.exp}}修为{{/if}}
                 {{if item.xueqi>0}}{{item.xueqi}}血气{{/if}}
               </div>
@@ -78,13 +78,13 @@
 			{{if item.class=="装备"}}<div class="user_font">部位：{{item.type}}</div>{{/if}}
 			<div class="user_font">
 				{{if item.atk>0}}
-					攻[{{item.atk}}]
+					攻[{{item.atk?.toLocaleString()}}]
 				{{/if}}
 				{{if item.def>0}}
-					防[{{item.def}}]
+					防[{{item.def?.toLocaleString()}}]
 				{{/if}}
 				{{if item.HP>0}}
-					血[{{item.HP}}]
+					血[{{item.HP?.toLocaleString()}}]
 				{{/if}}
 				{{if item.bao>0}}
 					暴[{{item.bao*100}}%]

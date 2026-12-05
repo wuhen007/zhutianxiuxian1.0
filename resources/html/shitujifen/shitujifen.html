@@ -34,9 +34,9 @@
                 <div class="price">{{item.积分}}积分</div>
               </div>
               {{if item.class=="装备"}}
-              <div class="info" style="width: 130px">攻：{{item.atk}}</div>
-              <div class="info" style="width: 130px">防：{{item.def}}</div>
-              <div class="info" style="width: 130px">血：{{item.HP}}</div>
+              <div class="info" style="width: 130px">攻：{{item.atk?.toLocaleString()}}</div>
+              <div class="info" style="width: 130px">防：{{item.def?.toLocaleString()}}</div>
+              <div class="info" style="width: 130px">血：{{item.HP?.toLocaleString()}}</div>
               <div class="info" style="width: 130px">暴：{{item.bao*100}}%</div>
               {{else if item.class=="丹药"}}
               <div class="info">效果：{{item.exp}}{{item.xueqi}}</div>
@@ -64,13 +64,13 @@
 			{{if item.class=="装备"}}<div class="user_font">部位：{{item.type}}</div>{{/if}}
 			<div class="user_font">
 				{{if item.atk>0}}
-					攻[{{item.atk}}]
+					攻[{{item.atk?.toLocaleString()}}]
 				{{/if}}
 				{{if item.def>0}}
-					防[{{item.def}}]
+					防[{{item.def?.toLocaleString()}}]
 				{{/if}}
 				{{if item.HP>0}}
-					血[{{item.HP}}]
+					血[{{item.HP?.toLocaleString()}}]
 				{{/if}}
 				{{if item.bao>0}}
 					暴[{{item.bao*100}}%]

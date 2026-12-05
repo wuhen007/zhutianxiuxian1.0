@@ -60,13 +60,13 @@
 			{{if item.class=="装备"}}<div class="user_font">部位：{{item.type}}</div>{{/if}}
 			<div class="user_font">
 				{{if item.atk>0}}
-					攻[{{item.atk}}]
+					攻[{{item.atk?.toLocaleString()}}]
 				{{/if}}
 				{{if item.def>0}}
-					防[{{item.def}}]
+					防[{{item.def?.toLocaleString()}}]
 				{{/if}}
 				{{if item.HP>0}}
-					血[{{item.HP}}]
+					血[{{item.HP?.toLocaleString()}}]
 				{{/if}}
 				{{if item.bao>0}}
 					暴[{{item.bao*100}}%]
