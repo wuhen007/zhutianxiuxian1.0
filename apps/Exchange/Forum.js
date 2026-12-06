@@ -31,7 +31,7 @@ export class Forum extends plugin {
           fnc: 'onsell',
         },
         {
-          reg: '^#取消[1-9]d*',
+          reg: '^#取消[1-9]\\d*',
           fnc: 'Offsell',
         },
         {

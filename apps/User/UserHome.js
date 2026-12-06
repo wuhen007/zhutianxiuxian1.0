@@ -4275,6 +4275,14 @@ if (thing_exist.type == '神药') {
                     } else {
                         zuanshichan = 0;
                     }
+                    if (isNotNull(zuanshichan) && zuanshichan > 0) {
+                        zuanshichan = 1
+                        await Add_najie_thing(usr_qq, "深渊石", "材料", 18 * zuanshichan * n);
+                        await Add_najie_thing(usr_qq, "下界合金矿", "材料", 9 * zuanshichan * n);
+                        await Add_najie_thing(usr_qq, "钻石镐", "道具", -1 * zuanshichan);
+                    } else {
+                        zuanshichan = 0;
+                    }
                     await Add_najie_thing(usr_qq, "火把", "道具", -120);
                     await Add_najie_thing(usr_qq, "深渊", "道具", -1);
                     await Add_najie_thing(usr_qq, "深渊传送门", "道具", -1);
@@ -4349,6 +4357,7 @@ if (thing_exist.type == '神药') {
                 }
                 let muchan = await exist_najie_thing(usr_qq, "铁镐", "道具")
                 let shichan = await exist_najie_thing(usr_qq, "金镐", "道具")
+                let zuanshichan = await exist_najie_thing(usr_qq, "钻石镐", "道具")
                 n = 1;
                 if (muchan > 0 || shichan > 0 || zuanshichan > 0) {
                     await redis.set("xiuxian:player:" + usr_qq + "xunbaocd", now_Time);
@@ -4672,7 +4681,7 @@ if (thing_exist.type == '神药') {
                     await Write_player(usr_qq, player);
                     await Add_职业经验(usr_qq, 5000);
                     await Add_najie_thing(usr_qq, "符道修士的感悟","道具", -1);
-                    e.reply(`使用成功，职业经验增加${actualExp}`);
+                    e.reply(`使用成功，职业经验增加5000`);
                     return;
             }
                 if (thing_name == "丹道修士的感悟") {
@@ -4683,7 +4692,7 @@ if (thing_exist.type == '神药') {
                     await Write_player(usr_qq, player);
                     await Add_职业经验(usr_qq, 5000);
                     await Add_najie_thing(usr_qq, "丹道修士的感悟","道具", -1);
-                    e.reply(`使用成功，职业经验增加${actualExp}`);
+                    e.reply(`使用成功，职业经验增加5000`);
                     return;
             }
 if (thing_name == "原始宝骨") {
@@ -5916,7 +5925,11 @@ if (thing_name === "爱莉希雅的赐福") {
                 }
             }
             if (thing_name == "钓鱼掉上来的奇怪盒子") {
-                if (quanbu) {
+                // 原本想支持「*全部」一次性开启，但 quanbu / x 从未定义，
+                // 这里按指令里是否带「全部」补齐，批量分支才真正可用。
+                const quanbu = /全部/.test(String(e.msg || ''));
+                const x = quanbu ? await exist_najie_thing(usr_qq, "钓鱼掉上来的奇怪盒子", "道具") : 0;
+                if (quanbu && x > 1) {
                     await Add_najie_thing(usr_qq, "钓鱼掉上来的奇怪盒子", "道具", -x);
                     let wu = 0
                     let jyp = 0

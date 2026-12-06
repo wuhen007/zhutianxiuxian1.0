@@ -175,4 +175,3 @@ export class CultivationSurvey extends plugin {
   }
 }
 
-export default CultivationSurvey;

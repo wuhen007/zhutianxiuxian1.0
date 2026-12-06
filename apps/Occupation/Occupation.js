@@ -1,5 +1,5 @@
 import { isXiuxianAdmin } from '../../model/xiuxian.js';
-import {  plugin, puppeteer, verc, data, Show } from '../../api/api.js';
+import {  plugin, puppeteer, verc, data, config, Show } from '../../api/api.js';
 import fs from 'fs';
 import {
   existplayer,

@@ -38,7 +38,7 @@ export class Exchange extends plugin {
           fnc: 'onsell',
         },
         {
-          reg: '^#下架[1-9]d*',
+          reg: '^#下架[1-9]\\d*',
           fnc: 'Offsell',
         },
         {

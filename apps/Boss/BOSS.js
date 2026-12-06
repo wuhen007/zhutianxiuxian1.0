@@ -480,10 +480,10 @@ async function pushInfo(id, is_group, msg) {
     await Bot.pickGroup(id)
       .sendMsg(msg)
       .catch(err => {
-        e.reply(err);
+        Bot.logger?.warn?.(`[妖王推送] 群 ${id} 发送失败：${err?.message || err}`);
       });
   } else {
-    await common.relpyPrivate(id, msg);
+    await Bot.pickFriend(id).sendMsg(msg);
   }
 }
 

@@ -29,23 +29,24 @@ test('长提交说明按模块标记拆开', () => {
   ]);
 });
 
-test('公告每页两模块，超过旧上限的本期内容也逐项可达', () => {
+test('公告每页固定模块数，超过旧上限的本期内容也逐项可达', () => {
   const updates = Array.from({ length: 38 }, (_, i) => ({ tag: '新玩法', title: `模块${i}`, points: ['#测试 说明'] }));
   const announcement = { updates, currentUpdateCount: 37 };
+  const expectedPages = Math.ceil(37 / ANNOUNCE_PAGE_SIZE);
   const seen = [];
-  for (let page = 1; page <= 19; page++) {
+  for (let page = 1; page <= expectedPages; page++) {
     const result = buildAnnouncePage(announcement, page);
     const modules = result.updateGroups.flatMap(group => group.modules);
     assert.ok(modules.length <= ANNOUNCE_PAGE_SIZE);
     assert.equal(result.page, page);
-    assert.equal(result.totalPages, 19);
+    assert.equal(result.totalPages, expectedPages);
     seen.push(...modules.map(module => module.title));
   }
   assert.deepEqual(seen, updates.slice(0, 37).map(item => item.title));
-  assert.equal(buildAnnouncePage(announcement, 99).page, 19);
+  assert.equal(buildAnnouncePage(announcement, 99).page, expectedPages);
   assert.equal(buildAnnouncePage(announcement, -1).page, 1);
   assert.equal(buildAnnouncePage(announcement, 'nope').page, 1);
-  const last = buildAnnouncePage(announcement, 19);
+  const last = buildAnnouncePage(announcement, expectedPages);
   assert.equal(last.updateGroups[0].modules[0].no, '37');
   assert.equal(last.pageEnd, 37);
   assert.equal(last.hasMore, false);

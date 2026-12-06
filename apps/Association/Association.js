@@ -39,7 +39,7 @@ export class Association extends plugin {
           fnc: 'Exit_association',
         },
         {
-          reg: '^#宗门(上交|上缴|捐赠)灵石[1-9]d*',
+          reg: '^#宗门(上交|上缴|捐赠)灵石[1-9]\\d*',
           fnc: 'give_association_lingshi',
         },
         {

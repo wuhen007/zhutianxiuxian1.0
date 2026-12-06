@@ -59,5 +59,7 @@ test('时间长河长战报保留完整过程并按多张图片顺序发送', ()
   assert.match(source, /const pageSize = 60/);
   assert.match(source, /时间长河探索结果 \$\{index \+ 1\}\/\$\{pageCount\}/);
   assert.match(source, /await ForwardMsg\(mockEvent, \[title, \.\.\.page\]\)/);
-  assert.match(xiuxianSource, /return await e\.reply\(img\)/);
+  // ForwardMsg 改为按固定条数分页出图，长战报不再挤成一张超长图
+  assert.match(xiuxianSource, /const PAGE = 20/);
+  assert.match(xiuxianSource, /await get_fight_img\(e, list\.slice\(start, start \+ PAGE\)\)/);
 });

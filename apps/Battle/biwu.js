@@ -1,5 +1,5 @@
 import { isXiuxianAdmin } from '../../model/xiuxian.js';
-import {  plugin, verc, data } from '../../api/api.js';
+import {  plugin, verc, data, config } from '../../api/api.js';
 import {
   existplayer,
   Read_player,

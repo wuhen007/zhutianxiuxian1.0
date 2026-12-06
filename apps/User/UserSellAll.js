@@ -150,10 +150,6 @@ export class UserSellAll extends plugin {
           reg: '^#一键装备$',
           fnc: 'all_zhuangbei',
         },
-        {
-          reg: '^#物品升级',
-          fnc: 'upall',
-        },
          {
            reg: '^#练气皮肤同步',
            fnc: 'ul',
@@ -1862,6 +1858,7 @@ const playerAptitudeLevel = aptitudeLevels[aptitudeLevel] ?? 2; // 默认为平�
   let learnedGongfa = []; // 成功学习的功法
   let skippedGongfa = []; // 因条件不符跳过的功法
   let failedGongfa = [];  // 因特殊条件失败的功法
+  let failCount = 0;      // 学习失败的功法计数
   let totalPotentialCost = 0; // 累积消耗的仙道潜力
    // === 特殊天资：无化如是 ===
   if (aptitudeLevel === '无化如是') {

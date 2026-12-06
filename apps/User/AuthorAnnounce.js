@@ -373,4 +373,3 @@ export class AuthorAnnounce extends plugin {
   }
 }
 
-export default AuthorAnnounce

@@ -1,4 +1,5 @@
 import { hasSuiyunFreeDungeonEntry, getSuiyunDungeonEntryPlace, getSuiyunStage } from '../../model/suiyun.js';
+import { writeRuntimeTianjiao } from '../../model/tianjiaoStore.js';
 import { getMemoryDungeonCost } from '../../model/memoryPath.js';
 import { withPlayerMutationLock } from '../../utils/playerMutationLock.js';
 import fs from 'fs';

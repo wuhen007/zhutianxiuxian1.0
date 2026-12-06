@@ -1,3 +1,9 @@
+// 九秘功法名单：tb_battle 也要用，原来只定义在 calculateAttack 里导致取不到
+const 九秘功法名单 = [
+  "临字秘", "兵字秘", "斗字秘", "者字秘",
+  "皆字秘", "数字秘", "组字秘", "前字秘", "行字秘"
+];
+
 import { getSuiyunEffects, hasSuiyunSkills } from '../../model/suiyun.js';
 import { claimSuiyunBattleAuthority, getSuiyunEffectiveDefense } from '../../model/suiyunAuthority.js';
 import {
@@ -2938,7 +2944,7 @@ if (bossCopy.名号 === '帝尊') {
         continue;
       }
         // ==== 九秘功法压制检测 ====
-      if (player.当前使用的功法 && 九秘功法列表.includes(player.当前使用的功法)) {
+      if (player.当前使用的功法 && 九秘功法名单.includes(player.当前使用的功法)) {
         const isSuppressed = await checkNineSecretSuppression(
           player, bossCopy, player.当前使用的功法, addBattleLog
         );

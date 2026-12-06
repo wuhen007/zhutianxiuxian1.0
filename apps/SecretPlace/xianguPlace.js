@@ -5173,10 +5173,10 @@ async XianguViewShenhuo(e) {
       .join('\n');
 
     // 计算神火持续时间
-    const点燃时间 = new Date(shenhuo.点燃时间);
-    const现在 = new Date();
-    const持续小时 = Math.floor((现在 - 点燃时间) / (1000 * 60 * 60));
-    const持续分钟 = Math.floor((现在 - 点燃时间) / (1000 * 60)) % 60;
+    const 点燃时间 = new Date(shenhuo.点燃时间);
+    const 现在 = new Date();
+    const 持续小时 = Math.floor((现在 - 点燃时间) / (1000 * 60 * 60));
+    const 持续分钟 = Math.floor((现在 - 点燃时间) / (1000 * 60)) % 60;
 
     // 属性加成显示
     const 属性加成 = shenhuo.属性加成 || {};
@@ -5191,7 +5191,7 @@ async XianguViewShenhuo(e) {
     if (属性加成.道韵加成) attrList.push(`道韵加成 +${属性加成.道韵加成.toFixed(2)}`);
     if (属性加成.全属性加成) attrList.push(`全属性加成 +${属性加成.全属性加成.toFixed(2)}`);
 
-    const品质Icon = shenhuo.道种品质 === '神话' ? '🔥' : 
+    const 品质Icon = shenhuo.道种品质 === '神话' ? '🔥' : 
                      shenhuo.道种品质 === '传说' ? '✨' : 
                      shenhuo.道种品质 === '稀有' ? '💫' : '🌟';
 

@@ -117,10 +117,6 @@ export class EraChangeTask extends plugin {
           fnc: 'advanceToNextEra'
         },
         {
-          reg: '^#?(当前)?纪元$',
-          fnc: 'queryEpoch',
-        },
-        {
           reg: '^#查看损失$',
           fnc: 'checkJuelingLoss',
         },

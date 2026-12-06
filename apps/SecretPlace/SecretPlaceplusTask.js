@@ -1,6 +1,6 @@
 import { plugin, config, data } from '../../api/api.js';
 import fs from 'fs';
-import {__PATH} from '../../model/xiuxian.js';
+import {__PATH, Read_equipment} from '../../model/xiuxian.js';
 import {
   Add_najie_thing,
   foundthing,
@@ -2051,6 +2051,7 @@ if (player.level_id > 42 && player.Physique_id > 42 &&
               }
               let random_pifu= Math.random()
               if(random_pifu>0.999999){
+                let najie_random = Math.random()
                 if(najie_random>0.5){
                   let length_najie=data.kamian.length
                   let index_najie=Math.trunc(Math.random() * length_najie);

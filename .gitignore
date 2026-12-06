@@ -108,3 +108,4 @@ blender-3.6.22-windows-x64/
 
 # 发放订单流水：含群 openid 与受发放者 openid，运行时生成
 resources/data/item_grant.json
+

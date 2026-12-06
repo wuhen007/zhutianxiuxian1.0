@@ -53,24 +53,8 @@ export class BOSS3 extends plugin {
       priority: 600,
       rule: [
         {
-          reg: '^#开启诡异大祭万界$',
-          fnc: 'CreateWorldBoss',
-        },
-        {
-          reg: '^#关闭诡异大祭万界$',
-          fnc: 'DeleteWorldBoss',
-        },
-        {
-          reg: '^#诡异始祖状态$',
-          fnc: 'LookUpWorldBossStatus',
-        },
-        {
           reg: '^#扫平厄土高原贡献榜$',
           fnc: 'ShowDamageList',
-        },
-        {
-          reg: '^#迎战厄土高原$',
-          fnc: 'WorldBossBattle',
         },
         {
           reg: '^#位面毁灭状态$',

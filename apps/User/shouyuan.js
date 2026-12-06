@@ -1,6 +1,6 @@
 import { isXiuxianAdmin } from '../../model/xiuxian.js';
 import fs from 'fs';
-import {  plugin } from '../../api/api.js';
+import {  plugin, config } from '../../api/api.js';
 import { Read_player, Write_player, __PATH } from '../../model/xiuxian.js';
 import { readShouyuanDifficulty } from './shouyuanDifficulty.js';
 import { triggerShouyuanRebirth } from './shouyuantask.js';

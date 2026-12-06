@@ -110,7 +110,7 @@
       title: '#拍卖'
       desc: '#拍卖+物品*价格*数量 例#拍卖咸鱼宝剑*1000*10'
     - icon: help-icon_10
-      title: '#星阁拍卖'
+      title: '#星阁拍卖行'
       desc: '查看当前星阁在拍卖的珍宝'
     - icon: help-icon_10
       title: '#星阁出价'
@@ -173,5 +173,5 @@
 - group: 频道指令
   list:
     - icon: help-icon_8
-      title: '#转换存档'
+      title: '#把所有频道存档撤回来'
       desc: '位面转移'

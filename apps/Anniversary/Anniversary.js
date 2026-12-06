@@ -216,7 +216,7 @@ async preview_pifu(e) {
                 await Add_najie_thing(usr_qq, "魔君讨伐令", "道具", 3);
                 await Add_najie_thing(usr_qq, "群星秘钥", "道具", 5);
                 player.星海之缘签到天数 = 999;
-                const milestoneMessage = "您已连续签到七天,成功领取四周目福利礼包("+thing_name+"灵石x20w,群星秘钥x5,秘境之匙x5,魔君讨伐令x3,真我宝盒x1)";
+                const milestoneMessage = "您已连续签到七天,成功领取四周目福利礼包(灵石x20w,群星秘钥x5,秘境之匙x5,魔君讨伐令x3,真我宝盒x1)";
                 return replyOfficialMessage(e, {
                     markdown: milestoneMessage,
                     text: milestoneMessage,

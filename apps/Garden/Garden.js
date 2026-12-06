@@ -276,7 +276,7 @@ export class Garden extends plugin {
           e.group.muteMember(qq, num2 * 9);
         } else {
           e.reply(
-            `${user_id}${player.名号}一手按压在剑帝信物上，一道剑光从剑帝信物上发出，化成符文冲入${qq}${player1.名号}口中，封！`
+            `${usr_qq}${player.名号}一手按压在剑帝信物上，一道剑光从剑帝信物上发出，化成符文冲入${qq}${player1.名号}口中，封！`
           );
           e.group.muteMember(qq, num2 * 8);
         }

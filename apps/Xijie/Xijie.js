@@ -21,6 +21,7 @@ import {
   Add_najie_thing,
   Write_shop,
   Read_shop,
+  get_random_talent,
 } from '../../model/xiuxian.js';
 
 export class Xijie extends plugin {

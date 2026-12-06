@@ -285,4 +285,3 @@ export class AuthorRelay extends plugin {
   }
 }
 
-export default AuthorRelay

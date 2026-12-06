@@ -2564,7 +2564,7 @@ async 处理战斗结果(胜利者, 失败者, 灵体类型, 房间号, 战斗�
 // ========== 辅助方法：发送私聊消息（结果通知） ==========
 async sendPrivateMsg(qq, content) {
     try {
-        await bot.sendPrivateMsg(qq, content);
+        await Bot.pickFriend(qq).sendMsg(content);
     } catch (err) {
         console.error(`给QQ${qq}发送私聊失败：`, err);
     }

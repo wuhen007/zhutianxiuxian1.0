@@ -2304,4 +2304,3 @@ class NajieDrop extends plugin {
 }
 
 export { ZhuanshiTask, ReincarnationRoad, NajieDrop };
-export default ZhuanshiTask;

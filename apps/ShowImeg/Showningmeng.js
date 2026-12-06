@@ -28,20 +28,6 @@ import {
   get_yaochi_img
 } from '../../model/xiuxian.js';
 
-// #更新公告 的翻页按钮：原来误用了图鉴按钮（装备楼/功法楼…），点下去会跑偏
-function buildAnnounceButtons(page, totalPages) {
-  const rows = [];
-  const nav = [];
-  if (page > 1) nav.push({ text: '上一页', command: `#更新公告${page - 1}`, permission: false });
-  if (page < totalPages) nav.push({ text: '下一页', command: `#更新公告${page + 1}`, permission: false });
-  if (nav.length) rows.push(nav);
-  rows.push([
-    { text: '公告网页', command: '#公告网页', permission: false },
-    { text: '第一页', command: '#更新公告', permission: false },
-  ]);
-  return rows;
-}
-
 const ATLAS_BUTTONS = [
   [
     { text: '装备楼', command: '#装备楼', permission: false },
@@ -310,7 +296,21 @@ export class Showningmeng extends plugin {
     replyImageWithButtons(e, { image: img, buttons: ATLAS_BUTTONS });
     return false;
   }
-    //更新公告
+    // #更新公告 的翻页按钮：原来误用了图鉴按钮（装备楼/功法楼…），点下去会跑偏
+  buildAnnounceButtons(page, totalPages) {
+    const rows = [];
+    const nav = [];
+    if (page > 1) nav.push({ text: '上一页', command: `#更新公告${page - 1}`, permission: false });
+    if (page < totalPages) nav.push({ text: '下一页', command: `#更新公告${page + 1}`, permission: false });
+    if (nav.length) rows.push(nav);
+    rows.push([
+      { text: '公告网页', command: '#公告网页', permission: false },
+      { text: '第一页', command: '#更新公告', permission: false },
+    ]);
+    return rows;
+  }
+
+  //更新公告
   async Show_announce(e) {
     let img = await get_announce_img(e);
     // 页码从指令里取（#更新公告3），总页数按当前公告内容算
@@ -324,7 +324,7 @@ export class Showningmeng extends plugin {
     } catch (err) {
       globalThis.logger?.warn?.(`[更新公告] 页数计算失败：${err.message}`);
     }
-    await replyImageWithButtons(e, { image: img, buttons: buildAnnounceButtons(page, totalPages) });
+    await replyImageWithButtons(e, { image: img, buttons: this.buildAnnounceButtons(page, totalPages) });
     return false;
   }
   async Show_announce_web(e) {

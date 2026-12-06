@@ -733,7 +733,7 @@ async breakthroughNormalDongtianRealm(e, usr_qq, player) {
             `欲开辟十口洞天，需磅礴神精支撑`,
             `尚缺修为：${bigNumberTransform(Math.max(0, actualEnergyNeed - player.修为))}`,
             `尚缺血气：${bigNumberTransform(Math.max(0, actualEnergyNeed - player.血气))}`,
-            missingResources.length > 0 ? `需准备：${missingResources.join("、")}` : ""
+            requiredResources.length > 0 ? `需准备：${requiredResources.map(r => `${r.name}×${r.quantity}`).join("、")}` : ""
         ].join("\n"));
     }
 
@@ -800,6 +800,9 @@ async breakthroughExtremeDongtianRealm(e, usr_qq, player) {
             ` 柳神本源：需1份，现有${willowEssenceQty}份`,
         ].join("\n"));
     }
+
+    // 极境突破所需材料（提示用，原代码引用了未定义的 extremeResources）
+    const extremeResources = [{ name: "柳神本源", quantity: 1 }];
 
     // 能量检查
     if (player.修为 < actualEnergyNeed || player.血气 < actualEnergyNeed) {

@@ -14962,9 +14962,10 @@ export async function get_shifu_img(e) {
       let renwu1 = '请先输入"#提交任务"获取任务';
       let renwu2 = '请先输入"#提交任务"获取任务';
       let renwu3 = '请先输入"#提交任务"获取任务';
-      let wc1;
-      let wc2;
-      let wc3;
+      let wc1 = '(未接取)';
+      let wc2 = '(未接取)';
+      let wc3 = '(未接取)';
+      const shituRecord = shitu[x] || {};
       let new1 = 0;
       if (newaction[i].未出师徒弟 != 0) {
         new1 = 1;
@@ -14981,50 +14982,48 @@ export async function get_shifu_img(e) {
           'QQ：' +
           newaction[i].已出师徒弟[item];
       }
-      if (shitu[x].任务阶段 == 1) {
+      if (shituRecord.任务阶段 == 1) {
         renwu1 = '练气等级达到筑基巅峰';
         renwu2 = '炼体等级达到炼肉巅峰';
         renwu3 = '学习一个功法';
-      } else if (shitu[x].任务阶段 == 2) {
+      } else if (shituRecord.任务阶段 == 2) {
         renwu1 = '练气等级达到元婴中期';
         renwu2 = '练体等级达到炼骨初期';
         renwu3 = '消耗一个定灵珠';
-      } else if (shitu[x].任务阶段 == 3) {
+      } else if (shituRecord.任务阶段 == 3) {
         renwu1 = '练气等级达到化神圆满';
         renwu2 = '练体等级达到炼血后期';
         renwu3 = '拥有400w灵石(此项任务不会扣除灵石！)';
-      } else if (shitu[x].任务阶段 == 4) {
+      } else if (shituRecord.任务阶段 == 4) {
         renwu1 = '练气等级达到合体后期';
         renwu2 = '练体等级达到炼脏圆满';
         renwu3 = '进行一次转职且等级到达黄袍中品';
-      } else if (shitu[x].任务阶段 == 5) {
+      } else if (shituRecord.任务阶段 == 5) {
         renwu1 = '羽化登仙';
         renwu2 = '练体等级达到炼神中期';
         renwu3 = '击败师徒BOSS';
       }
-      if (shitu[x].renwu1 == 0) {
+      if (shituRecord.renwu1 == 0) {
         wc1 = '(未接取)';
-      } else if (shitu[x].renwu1 == 1) {
+      } else if (shituRecord.renwu1 == 1) {
         wc1 = '(未完成)';
-      } else if (shitu[x].renwu1 == 2) {
+      } else if (shituRecord.renwu1 == 2) {
         wc1 = '(已完成)';
       }
-      if (shitu[x].renwu2 == 0) {
+      if (shituRecord.renwu2 == 0) {
         wc2 = '(未接取)';
-      } else if (shitu[x].renwu2 == 1) {
+      } else if (shituRecord.renwu2 == 1) {
         wc2 = '(未完成)';
-      } else if (shitu[x].renwu2 == 2) {
+      } else if (shituRecord.renwu2 == 2) {
         wc2 = '(已完成)';
       }
-      if (shitu[x].renwu3 == 0) {
+      if (shituRecord.renwu3 == 0) {
         wc3 = '(未接取)';
-      } else if (shitu[x].renwu3 == 1) {
+      } else if (shituRecord.renwu3 == 1) {
         wc3 = '(未完成)';
-      } else if (shitu[x].renwu3 == 2) {
+      } else if (shituRecord.renwu3 == 2) {
         wc3 = '(已完成)';
       }
-    }
-  }
       let shifu = data.getData('player', newaction[i].师傅).名号;
       let shifu_data = {
         user_id: usr_qq,
@@ -15045,7 +15044,10 @@ export async function get_shifu_img(e) {
       return await puppeteer.screenshot('shifu', {
         ...data1,
       });
+    }
+  }
     
+  return '未找到你的师门记录，请先 #拜师 或稍后再试。';
 }
 
 // }<---这个括号导致整个插件无法运行，罪大恶极

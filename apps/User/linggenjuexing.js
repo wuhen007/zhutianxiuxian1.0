@@ -431,6 +431,7 @@ async liuyingjuexing(e) {
 
     /* ---------- 阶段判定 ---------- */
     const isRen = player.灵根.type === '星铁';
+    const isShiYuan = player.灵根.type === '真我·人之律者';
     if (!isRen && !isShiYuan) { e.reply('当前状态无法觉醒'); return; }
 
     /* ---------- 材料检查（修改点1：材料更改为星核与命途碎片） ---------- */

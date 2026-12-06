@@ -1,4 +1,6 @@
 import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const GROUP_DESCRIPTIONS = {
   新玩法: '从修炼路线到诸天奇遇，本期新增内容都归在这里。',
@@ -9,13 +11,21 @@ const GROUP_DESCRIPTIONS = {
 export const ANNOUNCE_PAGE_SIZE = 4;
 
 export function loadAnnouncement(source = new URL('../data/announce.json', import.meta.url)) {
-  // 本服自有公告优先：存在 announce.local.json 时覆盖上游内容。
-  // 上游每次更新都会重写 announce.json，本地公告单独放一个文件才不会被打回。
+  // 本服自有公告优先：只有读插件自带的那份 data/announce.json 时才改读 announce.local.json。
+  // 上游每次更新都会重写 announce.json，本地公告单独放一个文件才不会被打回；
+  // 其它路径（例如测试或运维指定的临时文件）保持原样，避免被本地公告顶掉。
+  const defaultSource = new URL('../data/announce.json', import.meta.url)
   const localSource = new URL('../data/announce.local.json', import.meta.url)
-  const useLocal = String(source) === String(new URL('../data/announce.json', import.meta.url)) ||
-    /[\\/]announce\.json$/.test(String(source))
+  const resolve = value => {
+    try {
+      return path.resolve(String(value).startsWith('file:') ? fileURLToPath(String(value)) : String(value))
+    } catch {
+      return ''
+    }
+  }
+  const useLocal = resolve(source) === resolve(defaultSource)
   const target = useLocal && fs.existsSync(localSource) ? localSource : source
-  return JSON.parse(fs.readFileSync(target, 'utf8'));
+  return JSON.parse(fs.readFileSync(target, 'utf8'))
 }
 
 // 群内逐页展示本期模块；完整旧内容保留在同源公告网页中。

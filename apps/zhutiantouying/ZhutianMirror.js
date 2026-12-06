@@ -285,7 +285,7 @@ export class ZhutianMirrorSystem extends plugin {
       const system = ensureZhutianMirrorSystem(player, { bumpOnChange: true });
       await Write_player(playerId, player);
       if (!system.已绑定) {
-        return e.reply('【诸天镜】尚未绑定\n在天机阁兑换诸天镜后，使用 #使用诸天镜 完成绑定。');
+        return e.reply('【诸天镜】尚未绑定\n在天机阁兑换诸天镜后，使用 #消耗诸天镜 完成绑定。');
       }
       const tier = MIRROR_TIER_CONFIG[system.镜阶];
       const next = MIRROR_REFINEMENT_REQUIREMENTS[system.镜阶];

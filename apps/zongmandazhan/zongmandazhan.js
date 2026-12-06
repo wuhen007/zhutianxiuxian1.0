@@ -218,7 +218,7 @@ export class zongmendazhan extends plugin {
             if(!ifexistplay4)continue
             let member_data = await Read_player(member_qq);
             member_data.灵石-=fakuan*0.3/(Object.keys(loss_ass.所有成员).length-2)
-            await Write_player(member_qq,menubar_data)
+            await Write_player(member_qq,member_data)
           }
           for (let k in loss_ass.外门成员) {
             //遍历所有成员
@@ -227,7 +227,7 @@ export class zongmendazhan extends plugin {
             if(!ifexistplay5)continue
             let member_data = await Read_player(member_qq);
             member_data.灵石-=fakuan*0.3/(Object.keys(loss_ass.所有成员).length-2)
-            await Write_player(member_qq,menubar_data)
+            await Write_player(member_qq,member_data)
           }
           e.reply(await get_log_img(`[${loss_ass.宗门名称}]战败,${loss_ass.宗门名称}宗主[${zongzhu.名号}]被掠夺[${fakuan*0.4}]零石[${loss_ass.宗门名称}],副宗主[${fuzongzhu.名号}]被掠夺[${fakuan*0.3}]零石,[${loss_ass.宗门名称}]的宗门弟子所有人被掠夺[${fakuan*0.3/(Object.keys(loss_ass.所有成员).length-2)}]零石`))
         }else{

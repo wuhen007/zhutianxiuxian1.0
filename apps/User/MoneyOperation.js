@@ -74,7 +74,7 @@ export class MoneyOperation extends plugin {
           fnc: 'openwallet',
         },
         {
-          reg: '#交税[1-9]d*',
+          reg: '#交税[1-9]\\d*',
           fnc: 'MoneyWord',
         },
       ],
