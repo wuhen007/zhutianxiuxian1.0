@@ -14,6 +14,15 @@ export function getTiandibangWeekKey(date = new Date()) {
   ].join('-');
 }
 
+// 把周键（周一日期）格式化成「起 ~ 止」，供结算公告展示
+export function formatTiandibangWeekRange(weekKey) {
+  const [year, month, day] = String(weekKey).split('-').map(Number)
+  if (!year || !month || !day) return String(weekKey || '')
+  const end = new Date(year, month - 1, day + 6)
+  const pad = value => String(value).padStart(2, '0')
+  return `${weekKey} ~ ${end.getFullYear()}-${pad(end.getMonth() + 1)}-${pad(end.getDate())}`
+}
+
 export function getTiandibangSettlementKey(date = new Date()) {
   const closingDate = new Date(date.getFullYear(), date.getMonth(), date.getDate() - 7);
   return getTiandibangWeekKey(closingDate);

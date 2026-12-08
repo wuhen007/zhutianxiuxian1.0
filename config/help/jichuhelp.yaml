@@ -89,8 +89,8 @@
       title: '#降妖N分钟 #降妖归来'
       desc: '进行N分钟,获取灵石'
     - icon: help-icon_13
-      title: '#哪里有xxx'
-      desc: '查询物品获得渠道'
+      title: '#哪里有xxx（同 #查物品 / #物品来源）'
+      desc: '免费查询物品获得渠道，含商店价格、货币来源与配方材料'
     - icon: help-icon_13
       title: '#锁定八素'
       desc: '支持所有物品'

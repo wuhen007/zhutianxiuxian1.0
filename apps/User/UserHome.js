@@ -74,7 +74,7 @@ import {
 } from '../../model/spiritUniverse.js';
 import { applyDaoHeartFruit, DAO_HEART_MAX } from '../../model/daoHeart.js';
 import {
-  findItemSources,
+  describeItemSources,
   parseItemSearchQuery,
 } from '../../model/itemSourceFinder.js';
 import {
@@ -210,7 +210,7 @@ export class UserHome extends plugin {
           fnc: 'Sell_comodities',
         },
         {
-          reg: '^#哪里有(.*)$',
+          reg: '^#(?:哪里有|查物品|物品来源)\\s*(.+)$',
           fnc: 'find_thing',
         },
         {
@@ -1814,32 +1814,22 @@ async huodong(e) {
 
   async find_thing(e) {
     if (!verc({ e })) return false;
-    let usr_qq = e.user_id.toString().replace('qg_','');
-    usr_qq = await channel(usr_qq);
     const thing_name = parseItemSearchQuery(e.msg);
     if (!thing_name) {
       await e.reply('请输入要查找的物品，例如：#哪里有秘境之匙');
       return false;
     }
 
-    const sources = findItemSources(data, thing_name);
-    if (sources.length === 0 && !(await foundthing(thing_name))) {
-      await e.reply(`未曾听闻【${thing_name}】，请检查物品名称是否正确`);
+    const lines = describeItemSources(data, thing_name);
+    if (lines.length === 0) {
+      const known = await foundthing(thing_name);
+      await e.reply(known
+        ? `【${thing_name}】暂未发现固定获得渠道，可留意活动、交易或其他玩家`
+        : `未曾听闻【${thing_name}】，请检查物品名称是否正确`);
       return false;
     }
 
-    const number = Number(await exist_najie_thing(usr_qq, '寻物纸', '道具'));
-    if (!Number.isFinite(number) || number < 1) {
-      await e.reply('查找物品需要【寻物纸】');
-      return false;
-    }
-
-    await Add_najie_thing(usr_qq, '寻物纸', '道具', -1);
-    const result = sources.length
-      ? [`【${thing_name}】可通过以下渠道获得：`, ...sources.map(source => `- ${source}`)]
-      : [`寻物纸燃尽，天地没有回应……`, `暂未发现【${thing_name}】的固定获得渠道`];
-    result.push('消耗【寻物纸】x1');
-    await e.reply(result.join('\n'));
+    await e.reply(lines.join('\n'));
     return false;
   }
 

@@ -5,6 +5,7 @@ import {  plugin, puppeteer, verc, Show, data, config } from '../../api/api.js';
 import { __PATH } from '../../model/xiuxian.js';
 import {
   getTiandibangSettlementKey,
+  formatTiandibangWeekRange,
   getTiandibangWinners,
   TIANDIBANG_REWARDS,
 } from '../../model/tiandibang.js';
@@ -83,11 +84,11 @@ async settle_rewards(e) {
         
         // 构建详细奖励日志
         if (result.alreadySettled) {
-            e.reply(`天地榜 ${result.weekKey} 周奖励已经结算，无需重复发放`);
+            e.reply(`天地榜 ${formatTiandibangWeekRange(result.weekKey)} 周奖励已经结算，无需重复发放`);
             return true;
         }
 
-        let reply = `天地榜 ${result.weekKey} 周奖励结算完成！`;
+        let reply = `天地榜 ${formatTiandibangWeekRange(result.weekKey)} 周奖励结算完成！`;
         if (result.topPlayers.length === 0) {
             e.reply(`${reply}\n本周没有积分大于0的玩家，不发放排名奖励`);
             return true;
@@ -135,7 +136,8 @@ async resetChallengeAndReward() {
       rewards,
     };
     Write_tiandibang_settlement(settlementState);
-    const announcement = [`【天地榜每周结算】(${weekKey})`];
+    const weekRange = formatTiandibangWeekRange(weekKey);
+    const announcement = [`【天地榜每周结算】(${weekRange})`];
 
     for (const [index, player] of topPlayerResults.entries()) {
       const reward = rewards[index];

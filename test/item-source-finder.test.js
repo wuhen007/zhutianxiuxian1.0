@@ -104,3 +104,35 @@ test('圣墟动态奖励会显示玩法来源', () => {
   assert.ok(findItemSources({}, '共振术').includes('圣墟副本·太行山'));
   assert.ok(findItemSources({}, '九宝妙术').includes('圣墟副本·魂河古地'));
 });
+
+test('查询输出带价格、配方材料与货币来源', async () => {
+  const { describeItemSources } = await import('../model/itemSourceFinder.js');
+  const data = {
+    tianjige_list: [{ name: '秘境之匙', daibi: '仙兽玉', daibi2: '命运仙轮', 出售价: 2 }],
+    tianditang: [{ name: '秘境之匙', 积分: 10 }],
+    didian_list: [{ name: '太古矿区', one: [{ name: '秘境之匙' }] }],
+    hecheng_list: [{ name: '秘境之匙', materials: [{ name: '铁锭', amount: 2 }] }],
+    xianchonxunbao: [{ name: '仙兽玉' }],
+  };
+  const lines = describeItemSources(data, '秘境之匙');
+  const text = lines.join('\n');
+
+  assert.match(text, /【秘境之匙】共 4 处可得/);
+  assert.match(text, /天机阁 · 2 仙兽玉 或 2 命运仙轮/);
+  assert.match(text, /天地堂 · 10 天地榜积分/);
+  assert.match(text, /合成·秘境之匙（铁锭×2）/);
+  assert.match(text, /仙兽玉：仙宠探索/);
+  assert.match(text, /天地榜积分：/);
+  assert.match(text, /仙兽玉：/);
+  assert.equal(lines.filter(line => line === '- 合成').length, 0, '配方有材料时不应再单列「合成」');
+  assert.ok(lines.length <= 26);
+
+  assert.deepEqual(describeItemSources({}, '不存在'), []);
+  assert.deepEqual(describeItemSources({}, ''), []);
+});
+
+test('别名指令也能解析出物品名', () => {
+  for (const cmd of ['#哪里有秘境之匙', '#查物品秘境之匙', '#物品来源秘境之匙']) {
+    assert.equal(parseItemSearchQuery(cmd), '秘境之匙', cmd);
+  }
+});
