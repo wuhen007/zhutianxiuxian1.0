@@ -4,7 +4,7 @@
  * 用法：
  *   #修仙公告 内容                 发到当前群（作者、本群群主均可用）
  *   #修仙公告 全部 内容            发到机器人所在的所有群（仅作者）
- *   #修仙公告 群123456789 内容      指定单个群（仅作者）
+ *   #修仙公告 群123456789 内容      指定单个群（也支持 32 位官方 openid，仅作者）
  *
  * 权限：
  *   - 作者：云崽 master（other.yaml 的 masterQQ/master），兜底 504010020
@@ -19,6 +19,7 @@ import path from 'node:path'
 import { plugin } from '../../api/api.js'
 import cfg from '../../../../lib/config/config.js'
 import { __PATH } from '../../model/xiuxian.js'
+import { resolveOpenid } from '../../model/officialReply.js'
 
 /** 接收者兜底（作者号） */
 const FALLBACK_AUTHOR = '504010020'
@@ -39,6 +40,19 @@ const IMAGE_DIR = path.join(__PATH.data_path, 'announce')
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
 
+/** 数字群号能对上官方 openid 就换成 openid，顺手去掉同一群的数字/openid 两种写法 */
+function normalizeTargets(ids) {
+  const set = new Set()
+  for (const raw of ids || []) {
+    const id = String(raw ?? '').trim()
+    if (!id) continue
+    const openid = resolveOpenid(id)
+    if (openid) set.add(openid.toUpperCase())
+    else set.add(/^[0-9A-Fa-f]{32}$/.test(id) ? id.toUpperCase() : id)
+  }
+  return [...set]
+}
+
 /**
  * 解析「群」开头的多群参数。
  *   #修仙公告 群123456789 内容
@@ -47,16 +61,16 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
  *   #修仙公告 群123456789、987654321 内容
  *   #修仙公告 群123456789 群987654321 内容
  *
- * 只把「整个 token 都是 5~12 位数字」的片段当群号，遇到「8点停服」这类
- * 数字开头的正文会停下来，避免把正文首数字误当成群号。
+ * 只把「整个 token 都是 5~12 位数字群号，或 32 位十六进制官方 openid」的片段
+ * 当目标群，遇到「8点停服」这类数字开头的正文会停下来。
  * @returns {{ids: string[], text: string} | null}
  */
 function parseGroupScope(raw) {
   const head = /^群\s*([\s\S]*)$/.exec(raw)
   if (!head) return null
 
-  // 群号后面必须是分隔符、空格、另一个「群」字或结束，且不能是更长数字的一部分
-  const idRe = /^(?:群\s*)?(\d{5,12})(?!\d)(?=\s*[,，、;；]|\s+|\s*群|$)\s*[,，、;；]?\s*/
+  // 群标识后面必须是分隔符、空格、另一个「群」字或结束，且不能是更长数字的一部分
+  const idRe = /^(?:群\s*)?(\d{5,12}|[0-9A-Fa-f]{32})(?=\s*[,，、;；]|\s+|\s*群|$)\s*[,，、;；]?\s*/
   const ids = []
   let rest = head[1]
 
@@ -105,8 +119,9 @@ export class AuthorAnnounce extends plugin {
     } else if (/^群/.test(raw)) {
       return e.reply(
         [
-          '【修仙公告】群号格式不对。',
+          '【修仙公告】群标识格式不对。',
           '示例：`#修仙公告 群123456789 内容`',
+          '也支持官方群 openid：`#修仙公告 群0C330839... 内容`',
           '多个群：`#修仙公告 群123456789,987654321 内容`（逗号或空格分隔，最多 20 个）',
         ].join('\n'),
       )
@@ -135,14 +150,14 @@ export class AuthorAnnounce extends plugin {
 
     // ── 目标群 ────────────────────────────────────────────
     let targets
-    if (scope === 'current') targets = [String(e.group_id)]
+    if (scope === 'current') targets = normalizeTargets([e.group_id])
     else if (scope === 'groups') {
       if (groupIds.length > MAX_SPECIFIED_GROUPS) {
         return e.reply(`【修仙公告】一次最多指定 ${MAX_SPECIFIED_GROUPS} 个群，请分批发送。`)
       }
-      targets = groupIds
+      targets = normalizeTargets(groupIds)
     } else {
-      targets = await this.listGroups()
+      targets = normalizeTargets(await this.listGroups())
       if (!targets.length) return e.reply('【修仙公告】没能拿到群列表（可能是适配器未拉取），请稍后再试或改用指定群号。')
       if (targets.length > MAX_TARGETS) {
         return e.reply(`【修仙公告】当前在 ${targets.length} 个群，超过单次上限 ${MAX_TARGETS}，请改用指定群号分批发送。`)
@@ -173,7 +188,8 @@ export class AuthorAnnounce extends plugin {
     const failed = []
     for (const groupId of targets) {
       try {
-        await Bot.pickGroup(Number(groupId) || groupId).sendMsg(payload)
+        const target = /^\d{5,12}$/.test(groupId) ? Number(groupId) : groupId
+        await Bot.pickGroup(target).sendMsg(payload)
         ok.push(groupId)
       } catch (err) {
         failed.push(`${groupId}（${err.message}）`)
@@ -242,7 +258,8 @@ export class AuthorAnnounce extends plugin {
       } catch {}
     }
 
-    return [...new Set(list.map(String).filter(id => /^\d{5,12}$/.test(id)))]
+    // 数字群号或 32 位官方 openid 都算合法目标群
+    return [...new Set(list.map(id => String(id).trim()).filter(id => /^\d{5,12}$/.test(id) || /^[0-9A-Fa-f]{32}$/.test(id)))]
   }
 
   // ─────────────────────────── 图片 ───────────────────────────
@@ -341,6 +358,7 @@ export class AuthorAnnounce extends plugin {
       '#修仙公告 全部 内容                   → 发到机器人所在的所有群（仅作者）',
       '#修仙公告 群123456789 内容            → 指定 1 个群（仅作者）',
       '#修仙公告 群123456789,987654321 内容  → 指定多个群，逗号/顿号/空格分隔，最多 20 个',
+      '#修仙公告 群<32位openid> 内容         → 官方群也可直接写 group_openid',
       '',
       '· 文字与图片可同时发送，图片直接跟着指令一起发即可（最多 9 张，单张 ≤ 8MB）',
       '· 权限：作者（云崽主人）可全量或跨群；群主只能发自己所在的群',

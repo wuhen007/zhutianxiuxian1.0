@@ -454,7 +454,8 @@ export async function tryOfficialActive(groupId, msg, options = {}) {
     return { handled: false, reason: 'local-rate-limit' };
   }
 
-  const result = await withTimeout(bridge.sendGroup(openid, msg, { passive: false }), cfg.timeout);
+  // 优先借用同群近期消息的 msg_id 走被动，窗口内没人说话会自动降级主动消息
+  const result = await withTimeout(bridge.sendGroup(openid, msg, { passive: true }), cfg.timeout);
 
   if (result?.ok) {
     stats.ok += 1;

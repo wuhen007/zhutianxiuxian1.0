@@ -2723,7 +2723,6 @@ async OneKeyMaxUp(e) {
     else if (currentEra.index === 0) resultMsg += `\n神话时代加持，大道与你共鸣！`;
 
     await e.reply(resultMsg);
-    await replyOneKeyBreakthroughLog(e, msg, resultMsg, fail);
 }
 
 
@@ -2979,7 +2978,6 @@ const luck = e.msg.includes('幸运');
     else if (currentEra.index === 0) resultMsg += `\n神话时代加持，大道与你共鸣！`;
 
     await e.reply(resultMsg);
-    await replyOneKeyBreakthroughLog(e, msg, resultMsg, failCount);
 }
 
 

@@ -179,7 +179,8 @@ for (const mode of modes) {
       assert.equal(fixture.player[mode.resource], 900);
       assert.equal(fixture.player.仙道潜力, 0);
       assert.equal(fixture.writes.length, failures + 1);
-      assert.equal(fixture.renders.length, 1);
+      assert.equal(fixture.renders.length, 0);
+      assert.equal(fixture.replies.length, 2);
       const result = fixture.replies[1];
       assert.match(result, /初始境界：境界30\n最终境界：境界31/);
       assert.ok(result.includes(`成功次数：1\n失败次数：${failures}`));
@@ -191,20 +192,16 @@ for (const mode of modes) {
         assert.ok(result.includes(`使用幸运草：${failures + 1}个（剩余 ${29 - failures} 个）`));
         assert.equal(fixture.rewards.filter(item => item.name === '幸运草').length, failures + 1);
       }
-      if (failures >= 10) {
-        assert.equal(fixture.renders[0].slice(1).join('\n'), result);
-      } else {
-        assert.equal(fixture.renders[0].filter(line => line.includes('突破失败')).length, 9);
-      }
     }
   });
 
-  test(`${mode.command}：截图连续失败不重复结算，消耗不足的停止原因保留`, async () => {
+  test(`${mode.command}：只发开始与结果，消耗不足的停止原因保留`, async () => {
     const fixture = breakthroughFixture(mode, 1, { outcomes: [false] });
     await fixture.level[mode.method](fixture.event);
     assert.equal(fixture.writes.length, 2);
-    assert.equal(fixture.renders.length, 2);
-    assert.equal(fixture.replies.at(-1), `【过程已截断，仅保留关键内容】\n${fixture.replies[1]}`);
+    assert.equal(fixture.renders.length, 0);
+    assert.equal(fixture.replies.length, 2);
+    assert.match(fixture.replies[1], /结束原因：/);
 
     const empty = breakthroughFixture(mode, 0, { player: { [mode.resource]: 0 } });
     await empty.level[mode.method](empty.event);
@@ -220,8 +217,10 @@ test('两种幸运指令用完幸运草后精简结果保留停止原因和精�
     await fixture.level[mode.method](fixture.event);
     assert.equal(fixture.player[mode.field], 30);
     assert.equal(fixture.writes.length, 10);
-    assert.match(fixture.renders[0].join('\n'), /成功次数：0\n失败次数：10/);
-    assert.match(fixture.renders[0].join('\n'), /结束原因：幸运草已用完/);
-    assert.match(fixture.renders[0].join('\n'), /使用幸运草：10个（剩余 0 个）/);
+    assert.equal(fixture.renders.length, 0);
+    const result = fixture.replies[1];
+    assert.match(result, /成功次数：0\n失败次数：10/);
+    assert.match(result, /结束原因：幸运草已用完/);
+    assert.match(result, /使用幸运草：10个（剩余 0 个）/);
   }
 });
