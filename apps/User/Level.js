@@ -2722,7 +2722,7 @@ async OneKeyMaxUp(e) {
     if (currentEra.index >= 3) resultMsg += `\n在${era.name}破体极为艰难，请耐心沉淀`;
     else if (currentEra.index === 0) resultMsg += `\n神话时代加持，大道与你共鸣！`;
 
-    await e.reply(resultMsg);
+    await replyOneKeyBreakthroughLog(e, msg, resultMsg, fail);
 }
 
 
@@ -2977,7 +2977,7 @@ const luck = e.msg.includes('幸运');
     if (currentEra.index >= 3) resultMsg += `\n在${currentEraData.name}突破极为艰难，请耐心沉淀`;
     else if (currentEra.index === 0) resultMsg += `\n神话时代加持，大道与你共鸣！`;
 
-    await e.reply(resultMsg);
+    await replyOneKeyBreakthroughLog(e, msg, resultMsg, failCount);
 }
 
 
