@@ -7,13 +7,11 @@ import {
   Read_equipment, Write_equipment, __PATH, channel, existplayer, foundthing, zd_battle,
 } from '../../model/xiuxian.js';
 import {
-  activateMemoryPath, ensureMemoryState, getMemoryStage, getMemoryFactorTier, getMemoryEffects,
+  ensureMemoryState, getMemoryStage, getMemoryFactorTier, getMemoryEffects,
   getMemoryLifeMaximum, advanceMemoryPath, simulateMemoryPath, runMemoryJourney,
   buildMemoryTitanTrial, applyMemoryTitanTrial, refineMemoryPath, cultivateMemoryPath,
   convertMemoryPrisms, settleMemoryFragments, getMemoryFragments, spendMemoryFragments,
 } from '../../model/memoryPath.js';
-import { claimMemoryUnique, releaseMemoryUnique } from '../../model/memoryRegistry.js';
-import { getSuiyunTimeline } from '../../model/suiyunRegistry.js';
 import { getSuiyunCreationRestriction } from '../../model/suiyunCreation.js';
 import { getActiveZhutianAvatarName } from '../../model/zhutianMirror.js';
 import { getSuperdimensionalRewriteTarget } from '../../model/shengfaFragment.js';
