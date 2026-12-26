@@ -58,7 +58,6 @@ const LIUSHEN_RELATIONSHIPS = {
 /**
  * 全局变量
  */
-let allaction = false;//全局状态判断
 export class ExamplePlugin extends plugin {
   constructor() {
     super({

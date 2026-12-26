@@ -480,8 +480,6 @@ async function removeNajieDrop(dropKey) {
 // ==================== 仙遗宝地转化（寿元耗尽掉落 12h 未捡 → 秘境） ====================
 const RELIC_UNCLAIMED_MS = 12 * 60 * 60 * 1000;  // 12 小时无人捡取
 const RELIC_MIN_LEVEL = 41;                       // 死者境界需 level_id > 41（筑基及以上）
-const RELIC_EXPIRE_MS = 30 * 24 * 60 * 60 * 1000; // 仙遗宝地存续 30 天
-
 // 获取全服推送群列表（与诡异大祭保持一致）
 async function getNotifyGroupList() {
   try {

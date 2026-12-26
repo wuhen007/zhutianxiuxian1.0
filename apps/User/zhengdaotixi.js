@@ -916,7 +916,6 @@ async changeAptitude(e) {
   // 检查新的天资是否有效
   const newAptitude = aptitudeName[1];
   if (!aptitudeSequence.includes(newAptitude)) {
-    const validList = aptitudeSequence.join('、');
     e.reply([
       `〖天资无效〗`,
       `"${newAptitude}"并非有效的天资名称！`,
@@ -3717,8 +3716,6 @@ async yingzhao(e) {
     const isYongji = parsedAction?.yongji; // 永寂状态
     const isTianlao = parsedAction?.action === '天牢'; // 天牢状态
     const isHeianlaolong = parsedAction?.heianlaolong; // 黑暗牢笼状态
-    const isNormal = !isYongji && !isTianlao && !isHeianlaolong; // 正常状态但有其他异常
-
     // 处理不同状态
     if (isYongji) {
         // 永寂状态 - 执行复活

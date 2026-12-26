@@ -394,7 +394,6 @@ export class SecretPlaceplusTask extends plugin {
               last_msg += suLingEncounter.message;
               await Write_player(player_id, player);
             }
-            let final_msg = '';
                if (player.出金次数 >0 ) {
             player.出金次数 -= 1;
              if (player.出金次数 != 0) {

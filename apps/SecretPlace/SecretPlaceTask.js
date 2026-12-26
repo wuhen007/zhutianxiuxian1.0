@@ -240,7 +240,6 @@ let A_player = {
   mijinglevel_id: player.mijinglevel_id,
   xiangulevel_id: player.xiangulevel_id,
 };
-            let buff = 1;
             let monster = getMonsterByLocation(weizhi, xf);
            
             let B_player = {

@@ -852,18 +852,6 @@ async all_shenyao(e) {
         await Write_player(player[i],player2)
     }
   }
-  // async upall(e) {
-  //   let thing =await allwupin()
-
-  //   for(let item of thing){
-  //    let A= await readall(item)
-  //     for(let all of A){
-  //       all.稀有度=0;
-  //     }
-  //    await dataall(A,item)
-  //   }
-  //   return;
-  // }
  async all_zhuangbei(e) {
     if (!verc({ e })) return false;
     let usr_qq = e.user_id.toString().replace('qg_','');

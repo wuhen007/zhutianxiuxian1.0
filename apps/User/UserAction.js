@@ -974,8 +974,6 @@ async dating(e) {
     // 概率调整逻辑
     const adjustProbabilities = () => {
         const totalTaken = [isHrenRumorTaken, isLuanGuRumorTaken, isQingDiRumorTaken].filter(Boolean).length;
-        const availableProb = hrenProb + luanguProb + qingdiProb;
-        
         if (totalTaken === 3) return; // 所有秘闻都被获取
         
         // 如果某个秘闻已被择主，将其概率分配给其他未获取的秘闻

@@ -291,45 +291,6 @@ async fashen(e) {
     ].join('\n'));
     return true;
 }
-// async shenqidaixing(e) {
-//     if (!e.isGroup) {
-//         e.reply('仙路尽头谁为峰？当在诸天论道之地共证不朽！');
-//         return;
-//     }
-    
-//     let usr_qq = e.user_id.toString().replace('qg_', '');
-//     let ifexistplay = await existplayer(usr_qq);
-//     if (!ifexistplay) {
-//         e.reply('时光长河未见汝之印记，请以「#踏入仙途」铸就道基');
-//         return;
-//     }
-    
-//     let player = await Read_player(usr_qq);
-//     if (player.神祇&&player.神祇<1 ) {
-//         e.reply('你没有道宫神祇');
-//         return;
-//     }
-//     const time = 2880; 
-//     let action_time = 60000 * time; //持续时间，单位毫秒
-//     let arr = {
-//       shenqiaction: '寻找机缘', //动作
-//       end_time: new Date().getTime() + action_time, //结束时间
-//       time: action_time, //持续时间
-//       shenqidaixing:0
-//     };
-//     if (e.isGroup) {
-//       arr.group_id = e.group_id;
-//     }
-//     await redis.set('xiuxian:player:' + usr_qq + ':shenqiaction', JSON.stringify(arr));
-//       e.reply([
-//         `神祇代行启程`,
-//         `代行任务：寻找机缘、采集灵物、镇压妖魔`,
-//         `最大代行时间:2天`
-//     ].join('\n'));
-//     await Write_player(usr_qq, player);
-
-//     return true;
-// }
 async shenqidaixing(e) {
     if (!e.isGroup) {
         e.reply('仙路尽头谁为峰？当在诸天论道之地共证不朽！');

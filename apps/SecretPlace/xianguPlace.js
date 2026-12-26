@@ -10812,8 +10812,6 @@ function renderRealmGrid(player, map) {
   
   // 首先计算哪些格子需要在当前回合被揭示
   // 玩家站在玩家格子上，周围range范围内非迷雾
-  const lineCache = {};
-  
   const lines = [];
   lines.push(`═══ ${fragment ? fragment.name : '未知区域'} · ${w}×${h} · 神识感知中 ═══`);
   lines.push(`👤 ${player.名号 || '修士'} | ${getRealmName(player.xiangulevel_id)} | 神识: ${range}格 | 💎 道韵: ${player.xiangu_gains?.daoyun || 0}`);

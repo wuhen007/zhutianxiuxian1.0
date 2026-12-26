@@ -644,27 +644,6 @@ export async function get_supermarket_img(e, thing_type) {
   return img;
 }
 
-// export async function openAU() {
-//   let e = await redis.get('xiuxian:AuctionofficialTask_E');
-//   let random = Math.floor(Math.random() * data.xingge.length);
-//   let thing_data = data.xingge[random];
-//   let thing_value = Math.floor(thing_data.出售价 * 0.5);
-//   let thing_amount = 1;
-//   let now_time = new Date().getTime();
-//   console.log(thing_data);
-//   let wupin = {
-//     thing: thing_data,
-//     start_price: thing_value,
-//     last_price: thing_value,
-//     amount: thing_amount,
-//     last_offer_price: now_time,
-//     last_offer_player: 0,
-//     group_id: `${e} `,
-//   };
-//   await redis.set('xiuxian:AuctionofficialTask', JSON.stringify(wupin));
-//   return;
-// } NOTE: 过时的
-
 export async function openAU() {
   const redisGlKey = 'xiuxian:AuctionofficialTask_GroupList';
 

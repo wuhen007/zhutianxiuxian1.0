@@ -2987,7 +2987,6 @@ const luck = e.msg.includes('幸运');
  * @returns {Object} 包含加成效果和特效文案的对象
  */
  getTalentBreakthroughInfo(player) {
-    const talentType = player.灵根?.type || "";
     const talentName = player.灵根?.name || "";
     
     // 默认值（无特殊体质）
@@ -3591,8 +3590,6 @@ async Level_up(e, luck) {
     const base_need_exp = now_level_info.exp;
     const talentReducedExp = Math.round(base_need_exp * costReduction);
     const actual_need_exp = Math.ceil(talentReducedExp * currentEraData.breakthrough.qiCostFactor);
-    const yuanshen = base_need_exp/1000
-    
     if (player.修为 < actual_need_exp) {
         e.reply([
             `修为不足！`,

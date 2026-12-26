@@ -136,9 +136,6 @@ async daibiduihuan(e) {
     quantity = Number(quantity);
     
     // 检查代币是否足够
-    let success = false;
-    let usedDaibi = null;
-    
     // 优先尝试daibi
     if (commodity.daibi) {
         let shu_daibi = await exist_najie_thing(usr_qq, commodity.daibi, "道具");
