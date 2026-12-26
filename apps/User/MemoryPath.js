@@ -119,36 +119,6 @@ export class MemoryPath extends Suiyun {
   async consumeData(e) {
     // 暂停入口，旧物品不消耗；原流程保留供后续调整。
     return e.reply('奇怪的数据已暂停使用。');
-    const ctx = await this.context(e);
-    if (!ctx) return false;
-    return withPlayerMutationLock(ctx.qq, async () => {
-      const player = await Read_player(ctx.qq);
-      if (getActiveZhutianAvatarName(player)) return e.reply('请先装载本源，再读取奇怪的数据。');
-      if (getMemoryStage(player)) return e.reply('记忆命途已经开启，请继续 #命途行进。');
-      const inventory = await Read_najie(ctx.qq);
-      if (inventory.时间线封锁?.locked) return e.reply('纳戒当前被时间线封锁，请先解除封锁。');
-      const item = inventory.道具?.find(entry => entry.name === '奇怪的数据' && Number(entry.数量) >= 1);
-      if (!item) return e.reply('纳戒中尚无【奇怪的数据】。');
-      const options = { timeline: getSuiyunTimeline(player) };
-      const claim = claimMemoryUnique('root', ctx.qq, options);
-      if (!claim.ok) return e.reply('本时间线的记忆命途已有承继者。');
-      const transaction = transactionFor([ctx.qq], true);
-      try {
-        const result = activateMemoryPath(player);
-        if (!result.ok) throw new Error(result.reason);
-        item.数量--;
-        if (await Write_najie(ctx.qq, inventory) === false) throw new Error('纳戒封锁阻止数据读取');
-        await Add_najie_thing(ctx.qq, '六相冰封', '功法', 1, undefined, 1, { idempotencyKey: 'memory:initial-technique' });
-        await Write_player(ctx.qq, player);
-        transaction.commit();
-      } catch (error) {
-        transaction.rollback();
-        if (!claim.alreadyOwned) releaseMemoryUnique('root', ctx.qq, options);
-        throw error;
-      }
-      await this.refreshAttributes(ctx.qq);
-      return e.reply('【金血之体】奇怪的数据化入命途，天资成为【星神之资】，获得《六相冰封》。\n#学习六相冰封；完成秘境每次积累2%模拟值，满100后 #命途模拟 抽取不重复因子。');
-    });
   }
 
   async mutate(e, operation) {

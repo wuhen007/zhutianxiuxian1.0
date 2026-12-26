@@ -22,7 +22,6 @@ export const TTL_DAYS = 7;
 export const MAX_QTY = 3;
 
 const DAY = 86400;
-const WEEK = 7 * DAY;
 
 function dayStart(ts) {
   const d = new Date(ts);

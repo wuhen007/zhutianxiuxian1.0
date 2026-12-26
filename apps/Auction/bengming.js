@@ -53,13 +53,6 @@ const isAbsoluteEquipment = (equip) => {
 
 const getModeName = (equip) => isAbsoluteEquipment(equip) ? '绝对值' : '百分比';
 
-// 判断单项属性是否是显式百分比格式，保留给旧逻辑兜底。
-const isPercentFormat = (val) => {
-    if (typeof val === "string" && val.includes("%")) return true;
-    if (typeof val === "number" && val > 0 && val < 1) return true;
-    return false;
-};
-
 // 公共材料定义（保持原配置）
 const 核心材料 = {
     "太初魂晶": { 攻击: 1500000000, 防御: 500000000, 血量: 1000000000, 暴击率: 0.08, 描述: "开天辟地时残留的先天魂光", 唯一: true },

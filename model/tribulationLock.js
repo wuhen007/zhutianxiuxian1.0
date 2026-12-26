@@ -6,8 +6,6 @@ const LOCK_SUFFIX = ':tribulation_lock';
 // ordinary commands should not be held by a fifteen-minute abandoned lease.
 const LOCK_TTL_SECONDS = 120;
 const CHECKPOINT_SUFFIX = ':tribulation_checkpoint';
-const WRITE_RESERVATION_SUFFIX = ':tribulation_write_reservation';
-const REVISION_SUFFIX = ':tribulation_revision';
 const RENEW_INTERVAL_MS = 30_000;
 const MAX_SNAPSHOT_EPOCHS = 50_000;
 

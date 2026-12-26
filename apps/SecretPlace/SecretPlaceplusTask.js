@@ -2884,22 +2884,6 @@ if (action.settled_count >= action.total_count) {
                 }
             }
 
-            /**
-             * 记录特殊奖励到沉迷历史中
-             * @param {string} player_id 玩家ID
-             * @param {Array} rewards 奖励列表 [{name, class, count}]
-             */
-            async function recordSpecialRewards(player_id, rewards) {
-                for (const reward of rewards) {
-                    await recordItemToHistoryAtKey(
-                      'xiuxian:player:' + player_id + ':addiction_history',
-                      player_id,
-                      reward.name,
-                      reward.class,
-                      reward.count,
-                    );
-                }
-            }
             // 辅助函数：获取属性名称
 function getPropertyName(prop) {
     const names = {

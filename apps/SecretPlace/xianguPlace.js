@@ -1221,7 +1221,6 @@ function transferXianguUniqueSpoil(winner, loser) {
 // ==== 被 NPC 击败后的生死抉择 ====
 const XIANGU_DEFEAT_CHOICE_WINDOW_MS = 60 * 1000; // 抉择窗口：60秒
 const XIANGU_DAOHEART_TARNISH_MS = 24 * 60 * 60 * 1000; // 道心蒙尘时长：24小时
-const XIANGU_DAOHEART_TARNISH_MULT = 0.5; // 道心蒙尘期间道韵收益减半
 
 function resolveXianguNpcFaction(npc) {
   const faction = npc && typeof npc === 'object' ? npc.faction : null;
