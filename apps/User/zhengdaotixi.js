@@ -5545,6 +5545,9 @@ async guanding(e) {
     if (isNaN(targetLevel) || targetLevel <= 0 || targetLevel > 24) {
         return e.reply('请输入有效的境界等级(1-24)');
     }
+    if (targetLevel === 24) {
+        return e.reply('祭道之上不可灌顶：须由祭道强者遭始祖彻底永祭，进入空间泡影 720 分钟后挣脱而出。');
+    }
 
     // ==== 灌顶限制检查 ====
     // 1. 不能超过操作者自身境界
@@ -5565,6 +5568,11 @@ async guanding(e) {
 
     // ==== 执行灌顶 ====
     const oldLevel = target.mijinglevel_id;
+    const oldBase = {
+        基础攻击: target.基础攻击,
+        基础防御: target.基础防御,
+        基础血量: target.基础血量,
+    };
     target.mijinglevel_id = targetLevel;
     
     // 更新基础属性
@@ -5576,7 +5584,13 @@ async guanding(e) {
 
      let equipment = await Read_equipment(targetQQ);
     // ==== 数据保存 ====
-    await Write_player(targetQQ, target);
+    try {
+        await Write_player(targetQQ, target);
+    } catch (err) {
+        target.mijinglevel_id = oldLevel;
+        Object.assign(target, oldBase);
+        return e.reply(`灌顶失败：${err?.message || err}`);
+    }
     await Write_equipment(targetQQ, equipment);
     await Add_HP(targetQQ, 99999999999999);
     

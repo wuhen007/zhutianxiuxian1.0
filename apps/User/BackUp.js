@@ -314,11 +314,31 @@ export class BackUp extends plugin {
 
       const fullDataSnapshot = path.join(backUpPath, FULL_DATA_SNAPSHOT);
       if (fs.existsSync(fullDataSnapshot)) {
-        await fs.promises.rm(__PATH.data_path, { recursive: true, force: true });
-        await fs.promises.cp(fullDataSnapshot, __PATH.data_path, {
+        // 先复制到同盘临时目录再 rename 顶替，避免边删边拷期间定时任务/指令读到目录不存在
+        const stamp = Date.now();
+        const staging = `${__PATH.data_path}.restoring-${stamp}`;
+        const previous = `${__PATH.data_path}.previous-${stamp}`;
+        await fs.promises.cp(fullDataSnapshot, staging, {
           recursive: true,
           force: true,
         });
+        let movedPrevious = false;
+        try {
+          if (fs.existsSync(__PATH.data_path)) {
+            await fs.promises.rename(__PATH.data_path, previous);
+            movedPrevious = true;
+          }
+          await fs.promises.rename(staging, __PATH.data_path);
+        } catch (err) {
+          if (movedPrevious && !fs.existsSync(__PATH.data_path)) {
+            await fs.promises.rename(previous, __PATH.data_path).catch(() => {});
+          }
+          await fs.promises.rm(staging, { recursive: true, force: true }).catch(() => {});
+          throw err;
+        }
+        if (movedPrevious) {
+          await fs.promises.rm(previous, { recursive: true, force: true, maxRetries: 3 }).catch(() => {});
+        }
       }
 
       const rootDataSnapshot = path.join(backUpPath, ROOT_DATA_SNAPSHOT);

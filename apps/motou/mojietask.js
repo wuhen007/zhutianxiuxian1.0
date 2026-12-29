@@ -1,6 +1,7 @@
 import { plugin, common,  config, data } from '../../api/api.js';
 import fs from 'fs';
 import {
+  __PATH,
   Read_player,
   isNotNull,
   Add_najie_thing,
@@ -33,9 +34,16 @@ export class mojietask extends plugin {
   async mojietask() {
     //获取缓存中人物列表
     let playerList = [];
-    let files = fs
-      .readdirSync('./plugins/zhutianxiuxian1.0/resources/data/xiuxian_player')
-      .filter(file => file.endsWith('.json'));
+    let files = [];
+    try {
+      files = fs
+        .readdirSync(__PATH.player_path)
+        .filter(file => file.endsWith('.json'));
+    } catch (err) {
+      if (err?.code !== 'ENOENT') throw err;
+      globalThis.logger?.warn?.(`[mojietask] 玩家存档目录暂不可用，本轮跳过：${err.message}`);
+      return;
+    }
     for (let file of files) {
       file = file.replace('.json', '');
       playerList.push(file);

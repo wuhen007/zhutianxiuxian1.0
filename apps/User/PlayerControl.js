@@ -230,7 +230,7 @@ export class PlayerControl extends plugin {
     usr_qq = await channel(usr_qq);
     let action = await this.getPlayerAction(usr_qq);
     console.log(action)
-    if(!("shutup" in action)){
+    if(!action || !("shutup" in action)){
       e.reply('出现错误!状态中不存在闭关状态,请留意最近进行的操作并向管理员反馈')
       return
     }
@@ -307,7 +307,7 @@ export class PlayerControl extends plugin {
     let usr_qq=e.user_id.toString().replace('qg_','')
     usr_qq=await channel(usr_qq)
     let action = await this.getPlayerAction(usr_qq);
-    if(!("working" in action)){
+    if(!action || !("working" in action)){
       e.reply('出现错误!状态中不存在降妖状态,请留意最近进行的操作并向管理员反馈')
       console.log(action)
       return

@@ -25,6 +25,7 @@ import { __dirname as PluginDir } from '../app.config.js';
 // 直接用插件自己的 Config 封装（每次读盘，没有跨模块缓存），
 // 不走 api.js 那条重链路：它依赖云崽框架，单测和启动早期都可能还没就绪。
 import config from './Config.js';
+import { replyOfficialMessage } from './officialMessage.js';
 
 const CONFIG_FILE = path.join(PluginDir, 'config/xiuxian/notify-auto.yaml');
 
@@ -219,6 +220,12 @@ async function refresh() {
   activeCache = next;
 }
 
+/** 检测提示的官方按钮：开启和关闭同时给出，不靠文本自动提取 */
+export const PUSH_INVITE_BUTTONS = [[
+  { text: '开启推送', command: '#开启本群修仙推送', permission: false },
+  { text: '关闭推送', command: '#关闭本群修仙推送', permission: false },
+]];
+
 /**
  * 新群邀请文案。
  * 不自动入名单，只在群里提示一次，由群主/管理员决定要不要开。
@@ -257,7 +264,13 @@ async function inviteGroup(gid, e) {
   const first = await redisCmd(['SET', INVITE_KEY(gid), '1', 'EX', 30 * 86400, 'NX']);
   if (String(first) !== 'OK') return;
   say('info', `[自动推送] 群 ${gid} 疑似在玩修仙，已在群内提示开启（不自动入名单）`);
-  await e.reply(buildInviteText(settings.minActions));
+  const text = buildInviteText(settings.minActions);
+  await replyOfficialMessage(e, {
+    markdown: '',
+    text,
+    content: [{ type: 'text', text }],
+    buttons: PUSH_INVITE_BUTTONS,
+  });
 }
 
 

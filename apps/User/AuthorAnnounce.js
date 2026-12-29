@@ -20,6 +20,7 @@ import { plugin } from '../../api/api.js'
 import cfg from '../../../../lib/config/config.js'
 import { __PATH } from '../../model/xiuxian.js'
 import { resolveOpenid } from '../../model/officialReply.js'
+import { inspectOfficialGroups, openidByGroupNumber, sendToGroup } from '../../model/announceOfficial.js'
 
 /** 接收者兜底（作者号） */
 const FALLBACK_AUTHOR = '504010020'
@@ -33,8 +34,10 @@ const MAX_IMAGE_BYTES = 8 * 1024 * 1024
 const MAX_TARGETS = 100
 /** 手动指定群时一次最多填几个 */
 const MAX_SPECIFIED_GROUPS = 20
-/** 群发间隔，单位毫秒 */
-const SEND_INTERVAL = 800
+/** 群发间隔，单位毫秒（避开官方频率限制） */
+const SEND_INTERVAL = 2000
+/** 群 openid 格式 */
+const OPENID_RE = /^[0-9A-Fa-f]{32}$/
 /** 图片落盘目录 */
 const IMAGE_DIR = path.join(__PATH.data_path, 'announce')
 
@@ -46,9 +49,9 @@ function normalizeTargets(ids) {
   for (const raw of ids || []) {
     const id = String(raw ?? '').trim()
     if (!id) continue
-    const openid = resolveOpenid(id)
+    const openid = resolveOpenid(id) || openidByGroupNumber(id)
     if (openid) set.add(openid.toUpperCase())
-    else set.add(/^[0-9A-Fa-f]{32}$/.test(id) ? id.toUpperCase() : id)
+    else set.add(OPENID_RE.test(id) ? id.toUpperCase() : id)
   }
   return [...set]
 }
@@ -135,7 +138,7 @@ export class AuthorAnnounce extends plugin {
     if (imageSegs.length > MAX_IMAGES) return e.reply(`【修仙公告】一次最多带 ${MAX_IMAGES} 张图。`)
 
     // ── 权限校验 ──────────────────────────────────────────
-    const isAuthor = this.isAuthor(e.user_id)
+    const isAuthor = this.isAuthor(e)
     const isOwner = this.isGroupOwner(e)
 
     if (scope === 'current' && !e.isGroup) {
@@ -150,6 +153,8 @@ export class AuthorAnnounce extends plugin {
 
     // ── 目标群 ────────────────────────────────────────────
     let targets
+    let activeMap = new Map()
+    let excluded = []
     if (scope === 'current') targets = normalizeTargets([e.group_id])
     else if (scope === 'groups') {
       if (groupIds.length > MAX_SPECIFIED_GROUPS) {
@@ -157,8 +162,12 @@ export class AuthorAnnounce extends plugin {
       }
       targets = normalizeTargets(groupIds)
     } else {
-      targets = normalizeTargets(await this.listGroups())
-      if (!targets.length) return e.reply('【修仙公告】没能拿到群列表（可能是适配器未拉取），请稍后再试或改用指定群号。')
+      const numericGroups = await this.listGroups()
+      const inspected = await inspectOfficialGroups({ extra: numericGroups })
+      excluded = inspected.excluded
+      for (const item of inspected.active) activeMap.set(item.openid, item.allowProactive)
+      targets = inspected.active.map(item => item.openid)
+      if (!targets.length) return e.reply('【修仙公告】没有可发送的官方群（候选均已退群或官方通道未就绪）。')
       if (targets.length > MAX_TARGETS) {
         return e.reply(`【修仙公告】当前在 ${targets.length} 个群，超过单次上限 ${MAX_TARGETS}，请改用指定群号分批发送。`)
       }
@@ -181,40 +190,70 @@ export class AuthorAnnounce extends plugin {
 
     // 全量发送先给个回执，避免用户以为没反应
     if (targets.length > 1) {
-      await e.reply(`【修仙公告】开始发送到 ${targets.length} 个群…`)
+      const skippedNote = scope === 'all' && excluded.length ? `（已剔除退群/不在群 ${excluded.length} 个）` : ''
+      await e.reply(`【修仙公告】开始发送到 ${targets.length} 个群${skippedNote}…`)
     }
 
     const ok = []
+    const skipped = []
     const failed = []
+    const modeCount = { passive: 0, active: 0 }
+    // 公告按「正文 + 每张图」各占一次被动额度
+    const needSteps = 1 + imageFiles.length
     for (const groupId of targets) {
-      try {
-        const target = /^\d{5,12}$/.test(groupId) ? Number(groupId) : groupId
-        await Bot.pickGroup(target).sendMsg(payload)
-        ok.push(groupId)
-      } catch (err) {
-        failed.push(`${groupId}（${err.message}）`)
+      if (OPENID_RE.test(groupId)) {
+        const res = await sendToGroup(groupId, payload, {
+          allowProactive: activeMap.get(groupId) ?? null,
+          needSteps,
+        })
+        if (res.ok) {
+          ok.push(groupId)
+          if (res.mode === 'passive') modeCount.passive++
+          else modeCount.active++
+        } else if (res.mode === 'skip') {
+          skipped.push(groupId)
+        } else {
+          failed.push(`${groupId}（${res.error || '发送失败'}）`)
+        }
+      } else {
+        try {
+          const target = /^\d{5,12}$/.test(groupId) ? Number(groupId) : groupId
+          await Bot.pickGroup(target).sendMsg(payload)
+          ok.push(groupId)
+        } catch (err) {
+          failed.push(`${groupId}（${err.message}）`)
+        }
       }
       if (targets.length > 1) await sleep(SEND_INTERVAL)
     }
 
-    this.writeLog({ e, scope, text, images: imageFiles, ok, failed })
+    this.writeLog({ e, scope, text, images: imageFiles, ok, skipped, failed, modeCount })
 
     // ── 回执 ──────────────────────────────────────────────
     if (targets.length === 1) {
       if (ok.length) return e.reply(`【修仙公告】已发送到 ${scope === 'current' ? '本群' : `群 ${targets[0]}`}。`)
+      if (skipped.length) {
+        return e.reply('【修仙公告】未发送：该群没有主动消息权限，且 55 分钟内群里没人发言，借不到被动消息。')
+      }
       return e.reply(`【修仙公告】发送失败：${failed[0] || '未知错误'}`)
     }
 
-    const lines = [`【修仙公告】发送完成：成功 ${ok.length} / 失败 ${failed.length}`]
+    const lines = [`【修仙公告】发送完成：成功 ${ok.length} / 跳过 ${skipped.length} / 失败 ${failed.length}`]
+    if (modeCount.passive + modeCount.active > 0) {
+      lines.push(`发送方式：被动 ${modeCount.passive}，主动 ${modeCount.active}`)
+    }
+    if (skipped.length) lines.push(`无主动权限且 55 分钟内无可用被动消息（未发，前 5）：\n${skipped.slice(0, 5).join('\n')}`)
     if (failed.length) lines.push(`失败列表（前 5）：\n${failed.slice(0, 5).join('\n')}`)
     return e.reply(lines.join('\n'))
   }
 
   // ─────────────────────────── 权限 ───────────────────────────
 
-  /** 作者：云崽主人列表（过滤 stdin 等非数字项） */
-  isAuthor(userId) {
-    const id = String(userId ?? '').trim()
+  /** 作者：云崽主人列表，或官方机器人主人（e.isMaster / bridgeMasters openid） */
+  isAuthor(input) {
+    const e = input && typeof input === 'object' ? input : null
+    if (e?.isMaster === true) return true
+    const id = String(e ? (e.user_id ?? '') : (input ?? '')).trim()
     const set = new Set()
     const push = qq => {
       const v = String(qq ?? '').trim()
@@ -345,7 +384,7 @@ export class AuthorAnnounce extends plugin {
   // ─────────────────────────── 文案 ───────────────────────────
 
   buildHeader(text, e) {
-    const who = this.isAuthor(e.user_id) ? '作者' : '群主'
+    const who = this.isAuthor(e) ? '作者' : '群主'
     const body = String(text || '').trim()
     return body ? `【修仙公告 · ${who}】\n${body}` : `【修仙公告 · ${who}】`
   }
@@ -369,7 +408,7 @@ export class AuthorAnnounce extends plugin {
   }
 
   /** 审计日志：谁在什么时候发了什么、成功失败多少 */
-  writeLog({ e, scope, text, images, ok, failed }) {
+  writeLog({ e, scope, text, images, ok, skipped = [], failed, modeCount = {} }) {
     try {
       const dir = path.join(__PATH.data_path, 'announce_log')
       fs.mkdirSync(dir, { recursive: true })
@@ -381,7 +420,7 @@ export class AuthorAnnounce extends plugin {
         `范围: ${scope}`,
         `图片: ${images.length} 张`,
         `内容: ${String(text).slice(0, 200)}`,
-        `成功: ${ok.length} 失败: ${failed.length}`,
+        `成功: ${ok.length} 跳过: ${skipped.length} 失败: ${failed.length}（被动 ${modeCount.passive || 0}，主动 ${modeCount.active || 0}）`,
         '---',
       ].join('\n')
       fs.appendFileSync(file, `${entry}\n`)

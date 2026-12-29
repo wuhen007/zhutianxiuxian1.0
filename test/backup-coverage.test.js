@@ -22,6 +22,12 @@ test('full backup covers runtime directories, redis state and cache reload', () 
   }
 });
 
+test('full restore swaps data directory via staging + rename instead of deleting it in place', () => {
+  assert.ok(source.includes('.restoring-'));
+  assert.ok(source.includes('fs.promises.rename(staging, __PATH.data_path)'));
+  assert.ok(!source.includes('await fs.promises.rm(__PATH.data_path'));
+});
+
 test('single-player restore resolves current full snapshots and legacy snapshots', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'xiuxian-backup-'));
   try {
